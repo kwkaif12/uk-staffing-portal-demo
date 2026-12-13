@@ -980,10 +980,14 @@
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.target).classList.add('active');
+        localStorage.setItem('skyline_current_tab', btn.dataset.target);
       });
     });
 
     function navigate(page) {
+      if (page !== 'logged-out') {
+        localStorage.setItem('skyline_current_page', page);
+      }
       ['view-home', 'view-careers', 'view-about', 'view-contact', 'view-logged-out', 'application-page'].forEach(id => {
         document.getElementById(id).style.display = 'none';
       });
@@ -1188,7 +1192,7 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+   window.addEventListener('DOMContentLoaded', () => {
       refreshHeaderState();
       const params = new URLSearchParams(window.location.search);
       const editUser = params.get('editUser');
@@ -1197,6 +1201,17 @@
         navigate('application-form');
       } else {
         localStorage.removeItem('skyline_edit_target');
+        const savedPage = localStorage.getItem('skyline_current_page');
+        if (savedPage) {
+          navigate(savedPage);
+        }
+      }
+
+      // Restore the last opened tab inside the 13-tab application form
+      const savedTab = localStorage.getItem('skyline_current_tab');
+      if (savedTab) {
+        const tabBtn = document.querySelector(`.v-tab-btn[data-target="${savedTab}"]`);
+        if (tabBtn) tabBtn.click();
       }
     });
   </script>
