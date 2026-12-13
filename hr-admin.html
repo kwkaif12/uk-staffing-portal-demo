@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Admin Portal | Skyline Aviation & Logistics Staffing</title>
+  <style>
+    :root {
+      --primary: #0b2545;
+      --secondary: #134074;
+      --accent: #d90429;
+      --bg: #f0f2f5;
+      --border: #cfd8dc;
+      --text: #1f2328;
+      --muted: #59636e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); font-size: 0.9rem; }
+    a { text-decoration: none; color: inherit; cursor: pointer; }
+
+    /* Top HR Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0 3%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand-badge { background: var(--accent); padding: 3px 9px; border-radius: 4px; font-size: 0.8rem; }
+    .hr-nav { display: flex; align-items: center; gap: 18px; }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .nav-tab.active, .nav-tab:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Toolbar & Search */
+    .container { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .toolbar h1 { font-size: 1.35rem; color: var(--primary); }
+    .toolbar-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      min-width: 260px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: #1a7f37; color: #fff; }
+    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
+
+    /* Multi-Table Stacked Sections */
+    .table-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .table-card-header {
+      background: var(--secondary);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .table-card-header span.sub { font-weight: 400; font-size: 0.8rem; color: #d8e4f5; }
+    .table-responsive { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; white-space: nowrap; }
+    th, td { border: 1px solid #e1e4e8; padding: 8px 10px; text-align: left; }
+    th { background: #f6f8fa; color: var(--primary); font-weight: 700; }
+    tr:hover { background: #f8fafc; }
+
+    /* Single-Letter Status Flags (Y / N / L / A) */
+    .flag-btn {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      border: 1px solid rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+    .flag-Y { background: #dafbe1; color: #1a7f37; }
+    .flag-N { background: #ffebe9; color: #cf222e; }
+    .flag-L { background: #fff8c5; color: #9a6700; }
+    .flag-A { background: #ddf4ff; color: #0969da; }
+
+    /* Inline HR Edit Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+    .modal-box h3 { color: var(--primary); margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 4px; }
+
+    /* Legend Bar */
+    .legend-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">HR ADMIN</span>
+      <span>SKYLINE VETTING & COMPLIANCE DIRECTORY</span>
+    </div>
+    <div class="hr-nav">
+      <button class="nav-tab active" id="btn-dir-applicant" onclick="switchDirectory('Applicant')">Applicant Directory (<span id="count-applicant">0</span>)</button>
+      <button class="nav-tab" id="btn-dir-employee" onclick="switchDirectory('Employee')">Employee Directory (<span id="count-employee">0</span>)</button>
+      <a href="index.html" class="nav-tab" style="background:#134074;">Public Applicant Portal ↗</a>
+      <span style="font-weight:700; color:#ffd166;">Hello, HR</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div>
+        <h1 id="directory-title">Applicant Directory (Active Vetting Pipeline)</h1>
+        <small style="color:var(--muted);">Click any single-letter flag (DB–VT) to cycle status: <strong>N → L → A → Y</strong>. Click <strong>Update</strong> to open the 13-tab application form.</small>
+      </div>
+      <div class="toolbar-controls">
+        <input type="text" class="search-input" id="hr-search" placeholder="Search by Name, NI Number, Passport..." oninput="renderAllTables()" />
+        <button class="btn btn-success" onclick="seedDemoApplicants()">+ Load Sample UK Applicants</button>
+        <button class="btn btn-primary" onclick="exportCSV()">Export Tracker CSV</button>
+      </div>
+    </div>
+
+    <div class="legend-bar">
+      <strong>Verification Codes:</strong>
+      <span><b>DB</b>=DBS</span>
+      <span><b>CR</b>=Character Ref</span>
+      <span><b>RT</b>=Right to Work</span>
+      <span><b>BK</b>=Banking</span>
+      <span><b>NI</b>=NI Proof</span>
+      <span><b>AD</b>=2x Address</span>
+      <span><b>BG</b>=5-Yr Background</span>
+      <span><b>IW</b>=Interview</span>
+      <span><b>ST</b>=Student Docs</span>
+      <span><b>IF</b>=IFS Training</span>
+      <span><b>GS</b>=GSAT</span>
+      <span><b>VT</b>=Final Vetting</span>
+      <span style="margin-left:auto;">
+        <span class="flag-btn flag-Y">Y</span> Verified
+        <span class="flag-btn flag-N">N</span> Pending
+        <span class="flag-btn flag-L">L</span> Letter/Link Sent
+        <span class="flag-btn flag-A">A</span> Applied/Awaiting
+      </span>
+    </div>
+
+    <!-- 1. Visa / Passport Expiry Tracker -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>1. Visa / Passport Expiry Tracker</span>
+        <span class="sub">Automated 60-Day Compliance Alert Monitor</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-expiry"></table></div>
+    </div>
+
+    <!-- 2. Background Verification Details (12 Single-Letter Flags) -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>2. Background Verification Details (DB – VT Status Matrix)</span>
+        <span class="sub">Click any flag cell to toggle Y / N / L / A</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-verification"></table></div>
+    </div>
+
+    <!-- 3. Passport & Visa Details -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>3. Passport & Visa Details</span>
+        <span class="sub">Immigration & Share Code Records</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-passport"></table></div>
+    </div>
+
+    <!-- 4. New Applicant Interview & Record Details -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>4. New Applicant Interview & Record Details</span>
+        <span class="sub">Initial Screening & Directory Promotion</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-interview"></table></div>
+    </div>
+
+    <!-- 5. Availability Details -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>5. Availability & Environment Preferences</span>
+        <span class="sub">Shift Days & Dietary/Cold Storage Clearance</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-availability"></table></div>
+    </div>
+
+    <!-- 6. GSAT Details & IFS / RTW Dates -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>6. GSAT Details & IFS / RTW Training Dates</span>
+        <span class="sub">External Training & Certificate Tracking</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-training"></table></div>
+    </div>
+
+    <!-- 7. DBS & PCC Details -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>7. DBS & PCC Certificate Tracker (Parallel 10–15 Day Window)</span>
+        <span class="sub">Track Pending Applications Without Blocking References</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-dbs"></table></div>
+    </div>
+
+    <!-- 8. Banking & Additional Details -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>8. Banking & Additional Details (Licences & Emergency Contact)</span>
+        <span class="sub">Payroll & Airside/CSCS Clearances</span>
+      </div>
+      <div class="table-responsive"><table id="tbl-banking"></table></div>
+    </div>
+  </div>
+
+  <!-- Quick HR Compliance Edit Modal -->
+  <div class="modal-backdrop" id="hrQuickModal">
+    <div class="modal-box">
+      <h3>HR Quick Compliance & Training Update (<span id="modal-ni-title"></span>)</h3>
+      <form onsubmit="saveHRQuickModal(event)">
+        <input type="hidden" id="modal-ni-hidden" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Directory Status</label>
+            <select id="hr-directory">
+              <option value="Applicant">Applicant Directory</option>
+              <option value="Employee">Employee Directory (Hired/Vetted)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interview Status</label>
+            <select id="hr-interview">
+              <option value="Pending">Pending</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Passed">Passed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>IFS Training Date</label>
+            <input type="date" id="hr-ifs-date" />
+          </div>
+          <div class="form-group">
+            <label>GSAT Certificate Date</label>
+            <input type="date" id="hr-gsat-date" />
+          </div>
+          <div class="form-group">
+            <label>RTW Check Date</label>
+            <input type="date" id="hr-rtw-date" />
+          </div>
+          <div class="form-group">
+            <label>DBS Certificate Status</label>
+            <select id="hr-dbs-status">
+              <option value="Pending">Pending</option>
+              <option value="Applied - Waiting (10-15 Days)">Applied - Waiting (10-15 Days)</option>
+              <option value="Uploaded">Received / Verified</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PCC Status</label>
+            <select id="hr-pcc-status">
+              <option value="Pending">Pending</option>
+              <option value="Applied - Waiting (10-15 Days)">Applied - Waiting (10-15 Days)</option>
+              <option value="Uploaded">Received / Verified</option>
+              <option value="Not Applicable">Not Applicable</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn" onclick="document.getElementById('hrQuickModal').style.display='none'">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save HR Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const POWER_AUTOMATE_HR_WEBHOOK = "";
+    const FLAG_KEYS = ['DB', 'CR', 'RT', 'BK', 'NI', 'AD', 'BG', 'IW', 'ST', 'IF', 'GS', 'VT'];
+    const FLAG_CYCLE = ['N', 'L', 'A', 'Y'];
+    let currentDirectory = 'Applicant';
+
+    function getDB() {
+      return JSON.parse(localStorage.getItem('skyline_applicants_db') || '{}');
+    }
+    function saveDB(db) {
+      localStorage.setItem('skyline_applicants_db', JSON.stringify(db));
+      if (POWER_AUTOMATE_HR_WEBHOOK) {
+        fetch(POWER_AUTOMATE_HR_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'HR_UPDATE', timestamp: new Date().toISOString(), records: db })
+        }).catch(() => {});
+      }
+    }
+
+    function switchDirectory(dir) {
+      currentDirectory = dir;
+      document.getElementById('btn-dir-applicant').classList.toggle('active', dir === 'Applicant');
+      document.getElementById('btn-dir-employee').classList.toggle('active', dir === 'Employee');
+      document.getElementById('directory-title').textContent =
+        dir === 'Applicant' ? 'Applicant Directory (Active Vetting Pipeline)' : 'Employee Directory (Vetted & Client-Ready Staff)';
+      renderAllTables();
+    }
+
+    function cycleFlag(ni, flagKey) {
+      const db = getDB();
+      if (!db[ni]) return;
+      if (!db[ni].flags) db[ni].flags = {};
+      const curr = db[ni].flags[flagKey] || 'N';
+      const next = FLAG_CYCLE[(FLAG_CYCLE.indexOf(curr) + 1) % FLAG_CYCLE.length];
+      db[ni].flags[flagKey] = next;
+      saveDB(db);
+      renderAllTables();
+    }
+
+    function viewApplication(ni) {
+      localStorage.setItem('skyline_current_user', ni);
+      window.open('index.html', '_blank');
+    }
+
+    function updateApplication(ni) {
+      window.open(`index.html?editNI=${encodeURIComponent(ni)}`, '_blank');
+    }
+
+    function openHRQuickModal(ni) {
+      const db = getDB();
+      const rec = db[ni];
+      if (!rec) return;
+      const notes = rec.hrNotes || {};
+      document.getElementById('modal-ni-title').textContent = `${rec.data?.fullName || ni} (${ni})`;
+      document.getElementById('modal-ni-hidden').value = ni;
+      document.getElementById('hr-directory').value = rec.directory || 'Applicant';
+      document.getElementById('hr-interview').value = notes.interviewStatus || 'Pending';
+      document.getElementById('hr-ifs-date').value = notes.ifsDate || '';
+      document.getElementById('hr-gsat-date').value = notes.gsatDate || '';
+      document.getElementById('hr-rtw-date').value = notes.rtwCheckDate || '';
+      document.getElementById('hr-dbs-status').value = notes.dbsStatus || 'Pending';
+      document.getElementById('hr-pcc-status').value = notes.pccStatus || 'Pending';
+      document.getElementById('hrQuickModal').style.display = 'flex';
+    }
+
+    function saveHRQuickModal(e) {
+      e.preventDefault();
+      const ni = document.getElementById('modal-ni-hidden').value;
+      const db = getDB();
+      if (!db[ni]) return;
+      db[ni].directory = document.getElementById('hr-directory').value;
+      db[ni].hrNotes = {
+        interviewStatus: document.getElementById('hr-interview').value,
+        ifsDate: document.getElementById('hr-ifs-date').value,
+        gsatDate: document.getElementById('hr-gsat-date').value,
+        rtwCheckDate: document.getElementById('hr-rtw-date').value,
+        dbsStatus: document.getElementById('hr-dbs-status').value,
+        pccStatus: document.getElementById('hr-pcc-status').value
+      };
+      saveDB(db);
+      document.getElementById('hrQuickModal').style.display = 'none';
+      renderAllTables();
+    }
+
+    function actionButtons(ni) {
+      return `
+        <button class="btn btn-primary btn-sm" onclick="viewApplication('${ni}')">View</button>
+        <button class="btn btn-accent btn-sm" onclick="updateApplication('${ni}')">Update</button>
+        <button class="btn btn-success btn-sm" onclick="openHRQuickModal('${ni}')">HR Status</button>
+      `;
+    }
+
+    function renderAllTables() {
+      const db = getDB();
+      const allRecords = Object.values(db);
+      document.getElementById('count-applicant').textContent = allRecords.filter(r => (r.directory || 'Applicant') === 'Applicant').length;
+      document.getElementById('count-employee').textContent = allRecords.filter(r => r.directory === 'Employee').length;
+
+      const query = document.getElementById('hr-search').value.trim().toLowerCase();
+      const rows = allRecords.filter(r => {
+        if ((r.directory || 'Applicant') !== currentDirectory) return false;
+        if (!query) return true;
+        const blob = `${r.niNumber} ${r.email} ${r.data?.fullName || ''} ${r.data?.passportNumber || ''} ${r.data?.contactNumber || ''}`.toLowerCase();
+        return blob.includes(query);
+      });
+
+      // 1. Visa / Passport Expiry Tracker
+      document.getElementById('tbl-expiry').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>VISA Type</th><th>Passport Expiry</th><th>BRP / eVisa Expiry</th><th>Expiry Alert</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const exp = d.brpExpiry || d.passportExpiry || '';
+          let alertBadge = '<span style="color:#1a7f37;font-weight:700;">Valid</span>';
+          if (exp) {
+            const days = Math.ceil((new Date(exp) - new Date()) / (1000 * 60 * 60 * 24));
+            if (days < 0) alertBadge = '<span style="color:#cf222e;font-weight:700;">EXPIRED</span>';
+            else if (days <= 60) alertBadge = `<span style="color:#9a6700;font-weight:700;">Expires in ${days}d</span>`;
+          }
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.visaType || '-'}</td><td>${d.passportExpiry || '-'}</td><td>${d.brpExpiry || '-'}</td><td>${alertBadge}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('') || '<tr><td colspan="7">No records in this directory. Click "+ Load Sample UK Applicants" or register on index.html.</td></tr>'}</tbody>
+      `;
+
+      // 2. Background Verification Details (DB - VT Flags)
+      document.getElementById('tbl-verification').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th>${FLAG_KEYS.map(k => `<th>${k}</th>`).join('')}<th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const f = r.flags || {};
+          return `<tr>
+            <td><b>${r.niNumber}</b></td>
+            <td>${d.fullName || '-'}</td>
+            ${FLAG_KEYS.map(k => {
+              const val = f[k] || 'N';
+              return `<td><span class="flag-btn flag-${val}" onclick="cycleFlag('${r.niNumber}','${k}')">${val}</span></td>`;
+            }).join('')}
+            <td>${actionButtons(r.niNumber)}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 3. Passport & Visa Details
+      document.getElementById('tbl-passport').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>Passport No</th><th>VISA Type</th><th>BRP Number</th><th>Share Code</th><th>UK Entry Date</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.passportNumber || '-'}</td><td>${d.visaType || '-'}</td><td>${d.brpNumber || '-'}</td><td>${d.shareCode || '-'}</td><td>${d.ukEntryDate || '-'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 4. New Applicant Interview & Record Details
+      document.getElementById('tbl-interview').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>Phone</th><th>Email</th><th>Interview Status</th><th>5-Yr BG Entries</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const bgCount = [1,2,3,4,5].filter(n => d[`bg${n}_orgName`]).length;
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.contactNumber || '-'}</td><td>${r.email || '-'}</td><td><b>${r.hrNotes?.interviewStatus || 'Pending'}</b></td><td>${bgCount} / 5 Filled</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 5. Availability Details
+      document.getElementById('tbl-availability').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>Cold / Pork / Alc / Beef</th><th>Mon–Sun Availability</th><th>Planned Leave (12M)</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const env = `${d.coldStorage||'N'}/${d.pork||'N'}/${d.alcohol||'N'}/${d.beef||'N'}`;
+          const days = `${d.availMon||'Y'}-${d.availTue||'Y'}-${d.availWed||'Y'}-${d.availThu||'Y'}-${d.availFri||'Y'}-${d.availSat||'Y'}-${d.availSun||'Y'}`;
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${env}</td><td>${days}</td><td>${d.plannedUnavailability || 'NONE'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 6. GSAT Details & IFS / RTW Dates
+      document.getElementById('tbl-training').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>IFS Training Date</th><th>GSAT Date</th><th>RTW Check Date</th><th>BAA Pass</th><th>CSCS</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const n = r.hrNotes || {};
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${n.ifsDate || 'Not Scheduled'}</td><td>${n.gsatDate || 'Pending'}</td><td>${n.rtwCheckDate || 'Pending'}</td><td>${d.baaPass || 'N'}</td><td>${d.cscsLicence || 'N'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 7. DBS & PCC Details
+      document.getElementById('tbl-dbs').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>DBS Status</th><th>DBS File</th><th>PCC Status</th><th>PCC File</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          const n = r.hrNotes || {};
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td><b>${n.dbsStatus || d.dbsStatus || 'Pending'}</b></td><td>${d.docDBS || '-'}</td><td><b>${n.pccStatus || d.pccStatus || 'Pending'}</b></td><td>${d.docPCC || '-'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 8. Banking & Additional Details
+      document.getElementById('tbl-banking').innerHTML = `
+        <thead><tr><th>NI Number</th><th>Full Name</th><th>Bank Name</th><th>Account No</th><th>Sort Code</th><th>Driving Licence</th><th>Emergency Contact</th><th>Actions</th></tr></thead>
+        <tbody>${rows.map(r => {
+          const d = r.data || {};
+          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.bankName || '-'}</td><td>${d.bankAccountNumber || '-'}</td><td>${d.sortCode || '-'}</td><td>${d.drivingLicense || '-'}</td><td>${d.emergencyName || '-'} (${d.emergencyPhone || '-'})</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+    }
+
+    function seedDemoApplicants() {
+      const db = getDB();
+      db['BN102966C'] = {
+        niNumber: 'BN102966C',
+        email: 'ahmed.khan@demo.co.uk',
+        directory: 'Applicant',
+        flags: { DB:'A', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'L', IW:'Y', ST:'Y', IF:'N', GS:'N', VT:'N' },
+        hrNotes: { interviewStatus:'Passed', ifsDate:'2026-12-20', gsatDate:'', rtwCheckDate:'2026-12-10', dbsStatus:'Applied - Waiting (10-15 Days)', pccStatus:'Uploaded' },
+        data: {
+          niNumber:'BN102966C', fullName:'Mohammed Ahmed Khan', gender:'Male', contactNumber:'07400112233',
+          dob:'1998-05-14', placeOfBirth:'Hyderabad, India', drivingLicense:'NO', baaPass:'N', cscsLicence:'N',
+          highestQualification:'BTech Mechanical', passoutYear:'2021', institutionName:'JNTU Hyderabad',
+          currentAddress:'42 Cranford Lane, Hounslow, TW5 9ER', currentAddressFrom:'2023-09-01',
+          emergencyName:'Imran Khan', emergencyPhone:'07400998877', emergencyRelation:'Brother', emergencyAddress:'42 Cranford Lane, TW5 9ER',
+          passportNumber:'Z5489210', passportExpiry:'2031-08-19', visaType:'PSW', brpNumber:'RL9928371', brpExpiry:'2027-01-15',
+          ukEntryDate:'2022-01-10', shareCode:'W9X-23K-88P',
+          bankName:'Monzo Bank', bankAccountName:'Mohammed Ahmed Khan', bankAccountNumber:'88374612', sortCode:'04-00-04', branchDetails:'London',
+          ref1Name:'Tariq Mahmood', ref1Occupation:'Warehouse Supervisor', ref1Email:'tariq@logistics-uk.co.uk', ref1Mobile:'07711223344', ref1Months:'24', ref1Address:'Southall, London',
+          ref2Name:'Sarah Jenkins', ref2Occupation:'Store Manager', ref2Email:'s.jenkins@retail-uk.co.uk', ref2Mobile:'07755667788', ref2Months:'18', ref2Address:'Hounslow, London',
+          coldStorage:'Y', pork:'N', alcohol:'N', beef:'N', availMon:'Y', availTue:'Y', availWed:'Y', availThu:'Y', availFri:'Y', availSat:'Y', availSun:'N',
+          bg1_type:'Employment', bg1_orgName:'Heathrow Cargo Handlers Ltd', bg1_email:'hr@heathrowcargo-demo.co.uk', bg1_from:'2024-02-01', bg1_till:'2026-11-30',
+          bg2_type:'Education', bg2_orgName:'University of West London', bg2_email:'registry@uwl-demo.ac.uk', bg2_from:'2022-01-15', bg2_till:'2023-12-20',
+          dbsStatus:'Applied - Waiting (10-15 Days)', pccStatus:'Uploaded', docPCC:'pcc_certificate.pdf'
+        }
+      };
+      db['JK884120A'] = {
+        niNumber: 'JK884120A',
+        email: 'david.smith@demo.co.uk',
+        directory: 'Employee',
+        flags: { DB:'Y', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'Y', IW:'Y', ST:'Y', IF:'Y', GS:'Y', VT:'Y' },
+        hrNotes: { interviewStatus:'Passed', ifsDate:'2026-11-12', gsatDate:'2026-11-15', rtwCheckDate:'2026-11-05', dbsStatus:'Uploaded', pccStatus:'Not Applicable' },
+        data: {
+          niNumber:'JK884120A', fullName:'David Arthur Smith', gender:'Male', contactNumber:'07911445566',
+          dob:'1992-11-03', placeOfBirth:'Birmingham, UK', drivingLicense:'SMITH921103DA9IJ', baaPass:'Y', cscsLicence:'Y',
+          highestQualification:'A-Levels', passoutYear:'2010', institutionName:'Solihull Sixth Form',
+          currentAddress:'18 Bath Road, Slough, SL1 3SA', currentAddressFrom:'2019-04-01',
+          passportNumber:'531908442', passportExpiry:'2032-03-11', visaType:'BRITISH CITIZEN',
+          bankName:'Barclays', bankAccountName:'David A Smith', bankAccountNumber:'44129870', sortCode:'20-78-58', branchDetails:'Slough High St',
+          coldStorage:'Y', pork:'Y', alcohol:'Y', beef:'Y', availMon:'Y', availTue:'Y', availWed:'Y', availThu:'Y', availFri:'Y', availSat:'Y', availSun:'Y',
+          bg1_type:'Employment', bg1_orgName:'Menzies Aviation UK', bg1_email:'vetting@menzies-demo.co.uk', bg1_from:'2021-06-01', bg1_till:'2026-10-15',
+          dbsStatus:'Uploaded', docDBS:'dbs_clear_2026.pdf'
+        }
+      };
+      saveDB(db);
+      renderAllTables();
+    }
+
+    function exportCSV() {
+      const rows = Object.values(getDB());
+      const headers = ['NI Number', 'Directory', 'Full Name', 'Email', 'Phone', 'VISA Type', 'Passport Expiry', 'BRP Expiry', ...FLAG_KEYS];
+      const csv = [headers.join(',')].concat(rows.map(r => {
+        const d = r.data || {};
+        const f = r.flags || {};
+        return [r.niNumber, r.directory || 'Applicant', `"${d.fullName || ''}"`, r.email || '', d.contactNumber || '', d.visaType || '', d.passportExpiry || '', d.brpExpiry || '', ...FLAG_KEYS.map(k => f[k] || 'N')].join(',');
+      })).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `skyline_${currentDirectory.toLowerCase()}_tracker.csv`;
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAllTables);
+  </script>
+</body>
+</html>
