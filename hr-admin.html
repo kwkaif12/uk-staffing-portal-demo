@@ -3,616 +3,735 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HR Admin Portal | Skyline Aviation & Logistics Staffing</title>
+  <title>Aero Associated – HR Directory & Print Application</title>
   <style>
     :root {
-      --primary: #0b2545;
-      --secondary: #134074;
-      --accent: #d90429;
-      --bg: #f0f2f5;
-      --border: #cfd8dc;
-      --text: #1f2328;
-      --muted: #59636e;
+      --teal: #35c9a8;
+      --black: #000000;
+      --border: #dcdcdc;
+      --pink-alert: #f8d7da;
+      --pink-cell: #f7c6d9;
+      --green-cell: #98f5b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); font-size: 0.9rem; }
-    a { text-decoration: none; color: inherit; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #ffffff; color: #222; font-size: 0.9rem; }
+    a { text-decoration: none; color: #007bff; cursor: pointer; }
+    a:hover { text-decoration: underline; }
 
-    /* Top HR Header */
+    /* Exact Black Top Navbar (Matches 06:12) */
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 0 3%;
-      height: 64px;
+      background: #000000;
+      color: #ffffff;
+      height: 68px;
+      padding: 0 7%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
-    .brand-badge { background: var(--accent); padding: 3px 9px; border-radius: 4px; font-size: 0.8rem; }
-    .hr-nav { display: flex; align-items: center; gap: 18px; }
-    .nav-tab {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.25);
+    .logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      background: radial-gradient(circle, #0d2b45 45%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 800;
       color: #fff;
-      padding: 7px 14px;
-      border-radius: 4px;
+      text-align: center;
+      line-height: 1.1;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
     }
-    .nav-tab.active, .nav-tab:hover { background: var(--accent); border-color: var(--accent); }
-
-    /* Toolbar & Search */
-    .container { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
-    .toolbar {
+    .logo-circle span { color: var(--teal); font-size: 8px; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 38px; font-size: 0.95rem; }
+    nav ul li a { color: #fff; text-decoration: none; }
+    nav ul li a:hover { color: var(--teal); }
+    .user-menu-wrap { position: relative; }
+    .user-trigger { color: #fff; cursor: pointer; font-weight: 500; }
+    .dropdown-box {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 10px;
       background: #fff;
-      border: 1px solid var(--border);
-      padding: 16px 20px;
-      border-radius: 6px;
-      margin-bottom: 20px;
+      color: #222;
+      min-width: 185px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      border: 1px solid #e5e5e5;
+      z-index: 150;
+    }
+    .dropdown-box a { display: block; padding: 11px 16px; color: #222; border-bottom: 1px solid #f0f0f0; text-decoration: none; }
+    .dropdown-box a:hover { background: #f5f5f5; }
+    .user-menu-wrap:hover .dropdown-box { display: block; }
+
+    /* Page Banner & Container */
+    .dir-banner {
+      background: #f2f2f2;
+      padding: 26px 8%;
+      border-bottom: 1px solid #e5e5e5;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .toolbar h1 { font-size: 1.35rem; color: var(--primary); }
-    .toolbar-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .search-input {
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      min-width: 260px;
-    }
-    .btn {
-      padding: 8px 14px;
-      border-radius: 4px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-success { background: #1a7f37; color: #fff; }
-    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
+    .dir-banner h1 { font-size: 1.85rem; font-weight: 700; color: #333; letter-spacing: 0.5px; }
+    .main-wrap { max-width: 1160px; margin: 28px auto; padding: 0 20px; }
 
-    /* Multi-Table Stacked Sections */
-    .table-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      margin-bottom: 24px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    /* Pink Important Message Box (Matches 06:12, 09:32) */
+    .important-box {
+      background: var(--pink-alert);
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      border-radius: 2px;
     }
-    .table-card-header {
-      background: var(--secondary);
-      color: #fff;
-      padding: 10px 16px;
+    .important-box h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .important-box p { font-size: 0.92rem; margin-bottom: 10px; }
+
+    .filter-box {
+      border: 1px solid #dcdcdc;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .filter-box label { display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; color: #444; }
+    .filter-box input { width: 100%; padding: 9px 12px; border: 1px solid #ccc; margin-bottom: 10px; }
+    .btn-grey {
+      background: #eeeeee;
+      border: 1px solid #cccccc;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-grey:hover { background: #e2e2e2; }
+
+    /* DataTable Wrapper & Styling (Matches 06:16 - 11:10) */
+    .dt-section { margin-bottom: 42px; }
+    .dt-section h2 { font-size: 1.65rem; font-weight: 400; margin-bottom: 14px; color: #222; text-transform: uppercase; }
+    .dt-controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      font-size: 0.95rem;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
     }
-    .table-card-header span.sub { font-weight: 400; font-size: 0.8rem; color: #d8e4f5; }
-    .table-responsive { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; white-space: nowrap; }
-    th, td { border: 1px solid #e1e4e8; padding: 8px 10px; text-align: left; }
-    th { background: #f6f8fa; color: var(--primary); font-weight: 700; }
-    tr:hover { background: #f8fafc; }
+    .dt-controls input { padding: 5px 8px; border: 1px solid #ccc; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table.aero-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.aero-table th {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      padding: 10px 10px;
+      text-align: left;
+      font-weight: 700;
+      color: #222;
+      white-space: nowrap;
+    }
+    table.aero-table td {
+      border: 1px solid #dcdcdc;
+      padding: 9px 10px;
+      color: #333;
+      white-space: nowrap;
+    }
+    table.aero-table tbody tr:nth-child(odd) { background: #f9f9f9; }
 
-    /* Single-Letter Status Flags (Y / N / L / A) */
-    .flag-btn {
-      display: inline-block;
-      min-width: 26px;
+    /* Pink & Green Verification Cells (Matches 06:32 & 10:22) */
+    td.cell-N, td.cell-L, td.cell-A {
+      background: var(--pink-cell) !important;
       text-align: center;
-      padding: 3px 6px;
-      border-radius: 3px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      border: 1px solid rgba(0,0,0,0.15);
+      font-weight: 600;
       cursor: pointer;
     }
-    .flag-Y { background: #dafbe1; color: #1a7f37; }
-    .flag-N { background: #ffebe9; color: #cf222e; }
-    .flag-L { background: #fff8c5; color: #9a6700; }
-    .flag-A { background: #ddf4ff; color: #0969da; }
-
-    /* Inline HR Edit Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+    td.cell-Y {
+      background: var(--green-cell) !important;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .modal-box {
-      background: #fff;
+
+    /* Legend Table (Matches 06:30 & 10:18) */
+    .legend-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 0.84rem; }
+    .legend-table td { border: 1px solid #dcdcdc; padding: 9px 12px; width: 25%; }
+
+    /* Manager Print Application View (Matches 07:26 - 08:26) */
+    #print-application-view { display: none; max-width: 920px; margin: 30px auto; padding: 0 20px 50px; }
+    .print-sec-title { text-align: center; font-size: 1.65rem; font-weight: 400; margin: 28px 0 14px; text-transform: uppercase; }
+    .print-card { border: 1px solid #e0e0e0; background: #fff; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .print-field { margin-bottom: 14px; }
+    .print-field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
+    .print-field input {
       width: 100%;
-      max-width: 540px;
-      border-radius: 6px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+      padding: 9px 12px;
+      border: 1px solid #d4d4d4;
+      background: #f5f5f5;
+      color: #222;
+      font-size: 0.9rem;
     }
-    .modal-box h3 { color: var(--primary); margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 4px; }
 
-    /* Legend Bar */
-    .legend-bar {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 6px;
-      margin-bottom: 18px;
-      font-size: 0.82rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
+    /* Dark 4-Column Footer */
+    footer { background: #1c1c1c; color: #cccccc; padding: 55px 8%; margin-top: 40px; }
+    .footer-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px; }
+    footer h4 { color: #ffffff; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 16px; }
+    footer p, footer li { font-size: 0.86rem; color: #b5b5b5; margin-bottom: 8px; list-style: none; }
+    footer a { color: #b5b5b5; text-decoration: none; }
+    footer a:hover { color: var(--teal); }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">
-      <span class="brand-badge">HR ADMIN</span>
-      <span>SKYLINE VETTING & COMPLIANCE DIRECTORY</span>
+    <div class="logo-circle" onclick="window.location.href='index.html'">
+      <span>AERO</span>ASSOCIATED
     </div>
-    <div class="hr-nav">
-      <button class="nav-tab active" id="btn-dir-applicant" onclick="switchDirectory('Applicant')">Applicant Directory (<span id="count-applicant">0</span>)</button>
-      <button class="nav-tab" id="btn-dir-employee" onclick="switchDirectory('Employee')">Employee Directory (<span id="count-employee">0</span>)</button>
-      <a href="index.html" class="nav-tab" style="background:#134074;">Public Applicant Portal ↗</a>
-      <span style="font-weight:700; color:#ffd166;">Hello, HR</span>
-    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">About Us</a></li>
+        <li class="user-menu-wrap">
+          <span class="user-trigger">&#128203; Hello, HR &#9662;</span>
+          <div class="dropdown-box">
+            <a onclick="switchHRView('applicant')">Applicant Directory</a>
+            <a onclick="switchHRView('employee')">Employee Directory</a>
+            <a onclick="switchHRView('documents')">Aero Document Uploads</a>
+            <a onclick="hrLogout()">Logout</a>
+          </div>
+        </li>
+        <li><a href="index.html">Contact Us</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <div class="container">
-    <div class="toolbar">
+  <!-- DIRECTORY VIEW (Applicant Directory & Employee Directory) -->
+  <div id="directory-view">
+    <div class="dir-banner">
+      <h1 id="dir-heading">AERO ASSOCIATED – NEW APPLICANT DIRECTORY</h1>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-grey" onclick="loadSampleRecords()">+ Load Sample Records</button>
+        <button class="btn-grey" onclick="switchHRView('applicant')">Applicant Directory</button>
+        <button class="btn-grey" onclick="switchHRView('employee')">Employee Directory</button>
+      </div>
+    </div>
+
+    <div class="main-wrap">
+      <!-- Important Message & Month Filter (Matches 06:12) -->
+      <div class="important-box">
+        <h3>Important Message</h3>
+        <p>Below Records need yor attention. Either their passports or visas have been expired or will be expired in the next 3 months. Please check with the applicants and update the records.</p>
+        <p>Click on Update button adjacent to the row and change the passport, visa details to new ones.</p>
+      </div>
+
+      <div class="filter-box">
+        <label>ENTER A NUMBER TO FILTER THE RECORDS BY NUMBER OF MONTHS</label>
+        <input type="number" id="months-filter" placeholder="e.g. 3" />
+        <button class="btn-grey" onclick="renderAll()">Filter</button>
+      </div>
+
+      <!-- 1. VISA / PASSPORT EXPIRY TRACKER -->
+      <div class="dt-section">
+        <h2>VISA / PASSPORT EXPIRY TRACKER</h2>
+        <div class="dt-controls">
+          <div>Show <select><option>10</option><option>25</option><option>50</option></select> entries</div>
+          <div>Search: <input type="text" id="global-search" oninput="renderAll()" /></div>
+        </div>
+        <div class="table-scroll"><table class="aero-table" id="tbl-expiry"></table></div>
+      </div>
+
+      <!-- Employee-only GSAT Expiry & CSV Export (Matches 09:44 - 09:50) -->
+      <div id="employee-extra-top" style="display:none;">
+        <div class="dt-section">
+          <h2>GSAT EXPIRY TRACKER</h2>
+          <div class="table-scroll"><table class="aero-table" id="tbl-gsat-exp"></table></div>
+        </div>
+        <div class="dt-section">
+          <h2>DOWNLOAD CSV LIST</h2>
+          <button class="btn-grey" style="margin-bottom:12px;" onclick="downloadCSV()">Export</button>
+        </div>
+      </div>
+
+      <!-- NOTES FOR BELOW TABLE (Matches 06:30 & 10:18) -->
+      <p style="font-weight:700; margin-bottom:8px;">NOTES FOR BELOW TABLE</p>
+      <table class="legend-table">
+        <tr>
+          <td>* DB - DBS Certificate</td>
+          <td>* CR - Criminal record check</td>
+          <td>* RT - Right to work</td>
+          <td>* BK - Banking details</td>
+        </tr>
+        <tr>
+          <td>* NI - National insurance</td>
+          <td>* AD - Address details</td>
+          <td>* BG - Background verification</td>
+          <td>* IW - Interview</td>
+        </tr>
+        <tr>
+          <td>* ST - Starter Form</td>
+          <td>* GS - GSAT Test</td>
+          <td>* IF - IFS Training</td>
+          <td>* VT - Vetting record</td>
+        </tr>
+        <tr>
+          <td>* Y - Completed</td>
+          <td>* N - Not completed</td>
+          <td>* L - Letter/ ex-employee</td>
+          <td>* A - Applied and acknowledged</td>
+        </tr>
+      </table>
+
+      <!-- 2. NEW APPLICANT / EMPLOYEE BACKGROUND VERIFICATION DETAILS (Matches 06:32 & 10:22) -->
+      <div class="dt-section">
+        <h2 id="bg-matrix-title">NEW APPLICANT BACKGROUND VERIFICATION DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-bg-matrix"></table></div>
+      </div>
+
+      <!-- 3. APPLICANT PASSPORT & VISA DETAILS -->
+      <div class="dt-section">
+        <h2>APPLICANT PASSPORT &amp; VISA DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-passport-visa"></table></div>
+      </div>
+
+      <!-- 4. AERO ASSOCIATED NEW APPLICANT INTERVIEW -->
+      <div class="dt-section">
+        <h2>AERO ASSOCIATED NEW APPLICANT INTERVIEW</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-interview"></table></div>
+      </div>
+
+      <!-- 5. NEW APPLICANT RECORD DETAILS (View & Update links - Matches 06:58 & 07:14) -->
+      <div class="dt-section">
+        <h2 id="record-details-title">NEW APPLICANT RECORD DETAILS</h2>
+        <div class="dt-controls">
+          <div>Show <select><option>10</option></select> entries</div>
+          <div>Search: <input type="text" id="record-search" oninput="renderAll()" placeholder="Search name or NI..." /></div>
+        </div>
+        <div class="table-scroll"><table class="aero-table" id="tbl-records"></table></div>
+      </div>
+
+      <!-- 6. APPLICANT AVAILABILITY DETAILS (Matches 07:06) -->
+      <div class="dt-section">
+        <h2>APPLICANT AVAILABILITY DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-availability"></table></div>
+      </div>
+
+      <!-- 7. GSAT, IFS/RTW, DBS/PCC, BANKING & ADDITIONAL DETAILS (Matches 10:14 - 11:02) -->
+      <div class="dt-section">
+        <h2>APPLICANT GSAT DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-gsat"></table></div>
+      </div>
+
+      <div class="dt-section">
+        <h2>APPLICANT IFS RTW DATES</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-ifs-rtw"></table></div>
+      </div>
+
+      <div class="dt-section">
+        <h2>APPLICANT DBS &amp; PCC DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-dbs-pcc"></table></div>
+      </div>
+
+      <div class="dt-section">
+        <h2>EMPLOYEE BANKING DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-banking"></table></div>
+      </div>
+
+      <div class="dt-section">
+        <h2>EMPLOYEE ADDITIONAL DETAILS</h2>
+        <div class="table-scroll"><table class="aero-table" id="tbl-additional"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGER PRINT APPLICATION VIEW (Exact Match to 07:26 - 08:26) -->
+  <div id="print-application-view">
+    <div id="print-fields-mount"></div>
+    <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
+      <a onclick="closePrintView()" style="font-weight:700; text-transform:uppercase;">BACK TO APPLICANT DIRECTORY PAGE</a>
+      <a onclick="closePrintView(); switchHRView('employee');" style="font-weight:700; text-transform:uppercase;">BACK TO EMPLOYEE DIRECTORY</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
       <div>
-        <h1 id="directory-title">Applicant Directory (Active Vetting Pipeline)</h1>
-        <small style="color:var(--muted);">Click any single-letter flag (DB–VT) to cycle status: <strong>N → L → A → Y</strong>. Click <strong>Update</strong> to open the 13-tab application form.</small>
+        <h4>ADDRESS LIST</h4>
+        <p>Aero Associated Services Group Ltd. 611, Sipson Road, West Drayton, Heathrow Airport Middlesex, UK UB7 0JD</p>
+        <p>(+44) 85881279070, 7776188469</p>
+        <p>hr@aeroassociated.com</p>
       </div>
-      <div class="toolbar-controls">
-        <input type="text" class="search-input" id="hr-search" placeholder="Search by Name, NI Number, Passport..." oninput="renderAllTables()" />
-        <button class="btn btn-success" onclick="seedDemoApplicants()">+ Load Sample UK Applicants</button>
-        <button class="btn btn-primary" onclick="exportCSV()">Export Tracker CSV</button>
+      <div>
+        <h4>SOCIAL NETWORKS</h4>
+        <ul>
+          <li>f &nbsp; Aero-Associated-Services-Group-Ltd</li>
+          <li>&#128038; &nbsp; @aeroassociates</li>
+          <li>in &nbsp; aero_associates</li>
+          <li>g+ &nbsp; aeroassociates</li>
+          <li>&#128247; &nbsp; aeroassociates</li>
+        </ul>
+      </div>
+      <div>
+        <h4>LINKS LIST</h4>
+        <ul>
+          <li><a href="index.html">Help Center</a></li>
+          <li><a href="index.html">Community</a></li>
+          <li><a href="index.html">Forums</a></li>
+          <li><a href="index.html">Blog</a></li>
+          <li><a href="index.html">Meetups</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:#fff; font-size:1.5rem; margin-bottom:12px;">Aero Associated Inc</h3>
+        <p>"To be the UK's foremost supplier of security, aviation, business support and logistics services."</p>
       </div>
     </div>
-
-    <div class="legend-bar">
-      <strong>Verification Codes:</strong>
-      <span><b>DB</b>=DBS</span>
-      <span><b>CR</b>=Character Ref</span>
-      <span><b>RT</b>=Right to Work</span>
-      <span><b>BK</b>=Banking</span>
-      <span><b>NI</b>=NI Proof</span>
-      <span><b>AD</b>=2x Address</span>
-      <span><b>BG</b>=5-Yr Background</span>
-      <span><b>IW</b>=Interview</span>
-      <span><b>ST</b>=Student Docs</span>
-      <span><b>IF</b>=IFS Training</span>
-      <span><b>GS</b>=GSAT</span>
-      <span><b>VT</b>=Final Vetting</span>
-      <span style="margin-left:auto;">
-        <span class="flag-btn flag-Y">Y</span> Verified
-        <span class="flag-btn flag-N">N</span> Pending
-        <span class="flag-btn flag-L">L</span> Letter/Link Sent
-        <span class="flag-btn flag-A">A</span> Applied/Awaiting
-      </span>
-    </div>
-
-    <!-- 1. Visa / Passport Expiry Tracker -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>1. Visa / Passport Expiry Tracker</span>
-        <span class="sub">Automated 60-Day Compliance Alert Monitor</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-expiry"></table></div>
-    </div>
-
-    <!-- 2. Background Verification Details (12 Single-Letter Flags) -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>2. Background Verification Details (DB – VT Status Matrix)</span>
-        <span class="sub">Click any flag cell to toggle Y / N / L / A</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-verification"></table></div>
-    </div>
-
-    <!-- 3. Passport & Visa Details -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>3. Passport & Visa Details</span>
-        <span class="sub">Immigration & Share Code Records</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-passport"></table></div>
-    </div>
-
-    <!-- 4. New Applicant Interview & Record Details -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>4. New Applicant Interview & Record Details</span>
-        <span class="sub">Initial Screening & Directory Promotion</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-interview"></table></div>
-    </div>
-
-    <!-- 5. Availability Details -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>5. Availability & Environment Preferences</span>
-        <span class="sub">Shift Days & Dietary/Cold Storage Clearance</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-availability"></table></div>
-    </div>
-
-    <!-- 6. GSAT Details & IFS / RTW Dates -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>6. GSAT Details & IFS / RTW Training Dates</span>
-        <span class="sub">External Training & Certificate Tracking</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-training"></table></div>
-    </div>
-
-    <!-- 7. DBS & PCC Details -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>7. DBS & PCC Certificate Tracker (Parallel 10–15 Day Window)</span>
-        <span class="sub">Track Pending Applications Without Blocking References</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-dbs"></table></div>
-    </div>
-
-    <!-- 8. Banking & Additional Details -->
-    <div class="table-card">
-      <div class="table-card-header">
-        <span>8. Banking & Additional Details (Licences & Emergency Contact)</span>
-        <span class="sub">Payroll & Airside/CSCS Clearances</span>
-      </div>
-      <div class="table-responsive"><table id="tbl-banking"></table></div>
-    </div>
-  </div>
-
-  <!-- Quick HR Compliance Edit Modal -->
-  <div class="modal-backdrop" id="hrQuickModal">
-    <div class="modal-box">
-      <h3>HR Quick Compliance & Training Update (<span id="modal-ni-title"></span>)</h3>
-      <form onsubmit="saveHRQuickModal(event)">
-        <input type="hidden" id="modal-ni-hidden" />
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Directory Status</label>
-            <select id="hr-directory">
-              <option value="Applicant">Applicant Directory</option>
-              <option value="Employee">Employee Directory (Hired/Vetted)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Interview Status</label>
-            <select id="hr-interview">
-              <option value="Pending">Pending</option>
-              <option value="Scheduled">Scheduled</option>
-              <option value="Passed">Passed</option>
-              <option value="Rejected">Rejected</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>IFS Training Date</label>
-            <input type="date" id="hr-ifs-date" />
-          </div>
-          <div class="form-group">
-            <label>GSAT Certificate Date</label>
-            <input type="date" id="hr-gsat-date" />
-          </div>
-          <div class="form-group">
-            <label>RTW Check Date</label>
-            <input type="date" id="hr-rtw-date" />
-          </div>
-          <div class="form-group">
-            <label>DBS Certificate Status</label>
-            <select id="hr-dbs-status">
-              <option value="Pending">Pending</option>
-              <option value="Applied - Waiting (10-15 Days)">Applied - Waiting (10-15 Days)</option>
-              <option value="Uploaded">Received / Verified</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>PCC Status</label>
-            <select id="hr-pcc-status">
-              <option value="Pending">Pending</option>
-              <option value="Applied - Waiting (10-15 Days)">Applied - Waiting (10-15 Days)</option>
-              <option value="Uploaded">Received / Verified</option>
-              <option value="Not Applicable">Not Applicable</option>
-            </select>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
-          <button type="button" class="btn" onclick="document.getElementById('hrQuickModal').style.display='none'">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save HR Record</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  </footer>
 
   <script>
-    const POWER_AUTOMATE_HR_WEBHOOK = "";
-    const FLAG_KEYS = ['DB', 'CR', 'RT', 'BK', 'NI', 'AD', 'BG', 'IW', 'ST', 'IF', 'GS', 'VT'];
-    const FLAG_CYCLE = ['N', 'L', 'A', 'Y'];
-    let currentDirectory = 'Applicant';
+    const FLAGS = ['DB', 'CR', 'RT', 'BK', 'NI', 'AD', 'BG', 'IW', 'ST', 'IF', 'GS', 'VT'];
+    const CYCLE = ['N', 'Y', 'L', 'A'];
+    let activeDir = 'Applicant';
 
-    function getDB() {
-      return JSON.parse(localStorage.getItem('skyline_applicants_db') || '{}');
-    }
-    function saveDB(db) {
-      localStorage.setItem('skyline_applicants_db', JSON.stringify(db));
-      if (POWER_AUTOMATE_HR_WEBHOOK) {
-        fetch(POWER_AUTOMATE_HR_WEBHOOK, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event: 'HR_UPDATE', timestamp: new Date().toISOString(), records: db })
-        }).catch(() => {});
+    function getDB() { return JSON.parse(localStorage.getItem('aero_records_db') || '{}'); }
+    function saveDB(db) { localStorage.setItem('aero_records_db', JSON.stringify(db)); }
+
+    function switchHRView(mode) {
+      document.getElementById('print-application-view').style.display = 'none';
+      document.getElementById('directory-view').style.display = 'block';
+      if (mode === 'employee') {
+        activeDir = 'Employee';
+        document.getElementById('dir-heading').textContent = 'EMPLOYEE DIRECTORY – AERO ASSOCIATED SOL. PVT. LTD.';
+        document.getElementById('bg-matrix-title').textContent = 'EMPLOYEE BACKGROUND VERIFICATION DETAILS';
+        document.getElementById('record-details-title').textContent = 'EMPLOYEE RECORD DETAILS';
+        document.getElementById('employee-extra-top').style.display = 'block';
+      } else {
+        activeDir = 'Applicant';
+        document.getElementById('dir-heading').textContent = 'AERO ASSOCIATED – NEW APPLICANT DIRECTORY';
+        document.getElementById('bg-matrix-title').textContent = 'NEW APPLICANT BACKGROUND VERIFICATION DETAILS';
+        document.getElementById('record-details-title').textContent = 'NEW APPLICANT RECORD DETAILS';
+        document.getElementById('employee-extra-top').style.display = 'none';
       }
+      renderAll();
     }
 
-    function switchDirectory(dir) {
-      currentDirectory = dir;
-      document.getElementById('btn-dir-applicant').classList.toggle('active', dir === 'Applicant');
-      document.getElementById('btn-dir-employee').classList.toggle('active', dir === 'Employee');
-      document.getElementById('directory-title').textContent =
-        dir === 'Applicant' ? 'Applicant Directory (Active Vetting Pipeline)' : 'Employee Directory (Vetted & Client-Ready Staff)';
-      renderAllTables();
-    }
-
-    function cycleFlag(ni, flagKey) {
+    function toggleFlag(key, flag) {
       const db = getDB();
-      if (!db[ni]) return;
-      if (!db[ni].flags) db[ni].flags = {};
-      const curr = db[ni].flags[flagKey] || 'N';
-      const next = FLAG_CYCLE[(FLAG_CYCLE.indexOf(curr) + 1) % FLAG_CYCLE.length];
-      db[ni].flags[flagKey] = next;
+      if (!db[key]) return;
+      if (!db[key].flags) db[key].flags = {};
+      const curr = db[key].flags[flag] || 'N';
+      db[key].flags[flag] = CYCLE[(CYCLE.indexOf(curr) + 1) % CYCLE.length];
+      // Auto-promote to Employee Directory when VT = Y
+      if (flag === 'VT' && db[key].flags[flag] === 'Y') {
+        db[key].directory = 'Employee';
+      }
       saveDB(db);
-      renderAllTables();
+      renderAll();
     }
 
-    function viewApplication(ni) {
-      localStorage.setItem('skyline_current_user', ni);
-      window.open('index.html', '_blank');
+    function openUpdateForm(key) {
+      window.open(`index.html?editUser=${encodeURIComponent(key)}`, '_blank');
     }
 
-    function updateApplication(ni) {
-      window.open(`index.html?editNI=${encodeURIComponent(ni)}`, '_blank');
-    }
-
-    function openHRQuickModal(ni) {
+    function openPrintView(key) {
       const db = getDB();
-      const rec = db[ni];
-      if (!rec) return;
-      const notes = rec.hrNotes || {};
-      document.getElementById('modal-ni-title').textContent = `${rec.data?.fullName || ni} (${ni})`;
-      document.getElementById('modal-ni-hidden').value = ni;
-      document.getElementById('hr-directory').value = rec.directory || 'Applicant';
-      document.getElementById('hr-interview').value = notes.interviewStatus || 'Pending';
-      document.getElementById('hr-ifs-date').value = notes.ifsDate || '';
-      document.getElementById('hr-gsat-date').value = notes.gsatDate || '';
-      document.getElementById('hr-rtw-date').value = notes.rtwCheckDate || '';
-      document.getElementById('hr-dbs-status').value = notes.dbsStatus || 'Pending';
-      document.getElementById('hr-pcc-status').value = notes.pccStatus || 'Pending';
-      document.getElementById('hrQuickModal').style.display = 'flex';
-    }
+      const rec = db[key] || { data: {} };
+      const d = rec.data || {};
+      const f = (lbl, val) => `<div class="print-field"><label>${lbl}</label><input type="text" readonly value="${val || ''}" /></div>`;
 
-    function saveHRQuickModal(e) {
-      e.preventDefault();
-      const ni = document.getElementById('modal-ni-hidden').value;
-      const db = getDB();
-      if (!db[ni]) return;
-      db[ni].directory = document.getElementById('hr-directory').value;
-      db[ni].hrNotes = {
-        interviewStatus: document.getElementById('hr-interview').value,
-        ifsDate: document.getElementById('hr-ifs-date').value,
-        gsatDate: document.getElementById('hr-gsat-date').value,
-        rtwCheckDate: document.getElementById('hr-rtw-date').value,
-        dbsStatus: document.getElementById('hr-dbs-status').value,
-        pccStatus: document.getElementById('hr-pcc-status').value
-      };
-      saveDB(db);
-      document.getElementById('hrQuickModal').style.display = 'none';
-      renderAllTables();
-    }
+      document.getElementById('print-fields-mount').innerHTML = `
+        <h2 class="print-sec-title">PERSONAL DETAILS</h2>
+        <div class="print-card">
+          ${f('Full Name of the applicant', d.fullName)}
+          ${f('Gender of the applicant', d.gender)}
+          ${f('Mobile Number of the applicant', d.contactNumber)}
+          ${f('Alternate mobile number of the applicant', d.altContactNumber)}
+          ${f('Email id of the applicant', rec.email)}
+          ${f('Date of Birth of the applicant in DD-MM-YYYY format', d.dob)}
+          ${f('Place of Birth of the applicant including country.', d.placeOfBirth)}
+          ${f('Driving License number of the applicant', d.drivingLicense)}
+          ${f('Did applicant ever held a BAA airside pass ? Y/N', d.baaPass)}
+          ${f('Did applicant have CSCS Licence? Y/N', d.cscsLicence)}
+          ${f('Highest qualification of the applicant', d.highestQualification)}
+          ${f('Year the applicant completed his above education', d.passoutYear)}
+          ${f('Name of the UNIVERSITY/COLLEGE/SCHOOL applicant studied', d.institutionName)}
+        </div>
 
-    function actionButtons(ni) {
-      return `
-        <button class="btn btn-primary btn-sm" onclick="viewApplication('${ni}')">View</button>
-        <button class="btn btn-accent btn-sm" onclick="updateApplication('${ni}')">Update</button>
-        <button class="btn btn-success btn-sm" onclick="openHRQuickModal('${ni}')">HR Status</button>
+        <h2 class="print-sec-title">ADDRESS DETAILS</h2>
+        <div class="print-card">
+          ${f('Current Address of the applicant with postal code', d.currentAddress)}
+          ${f('From when the applicant is living in this address (DD-MM-YYYY)', d.currentAddressFrom)}
+          ${f('Previous address of the applicant', d.prevAddress)}
+          ${f('From when he lived in this previous address (DD-MM-YYYY)', d.prevAddressFrom)}
+          ${f('Till when he lived in this previous address (DD-MM-YYYY)', d.prevAddressTill)}
+          ${f('Name of the Emergency contact for the applicant', d.emergencyName)}
+          ${f('Phone number of the Emergency contact', d.emergencyPhone)}
+          ${f('Address details of the Emergency contact', d.emergencyAddress)}
+          ${f('Relationship of Emergency contact with the applicant', d.emergencyRelation)}
+        </div>
+
+        <h2 class="print-sec-title">SECURE INFORMATION</h2>
+        <div class="print-card">
+          ${f('National insurance number of the applicant', d.niNumber || rec.userName)}
+          ${f('Passport Number of the applicant', d.passportNumber)}
+          ${f('Passport issue date in DD-MM-YYYY format', d.passportIssue)}
+          ${f('Passport expiry date in DD-MM-YYYY format', d.passportExpiry)}
+          ${f('Biometric resident permit of the applicant', d.brpNumber)}
+          ${f('BRP issue date in DD-MM-YYYY format', d.brpIssue)}
+          ${f('BRP expiry date in DD-MM-YYYY format', d.brpExpiry)}
+          ${f('Date of entry in UK (DD-MM-YYYY format)', d.ukEntryDate)}
+        </div>
+
+        <h2 class="print-sec-title">BANKING DETAILS</h2>
+        <div class="print-card">
+          ${f('Bank account number of the applicant', d.bankAccountNumber)}
+          ${f('Name of the applicant as per Bank account', d.bankAccountName)}
+          ${f('Bank Name of the applicant', d.bankName)}
+          ${f('Bank account SORT code', d.sortCode)}
+          ${f('Branch details of the bank', d.branchDetails)}
+        </div>
+
+        <h2 class="print-sec-title">EDUCATION AND EMPLOYMENT HISTORY</h2>
+        <div class="print-card">
+          ${[1,2,3,4,5].map(n => `
+            ${f(`Name of Company/College - ${n}`, d[`bg${n}_orgName`])}
+            ${f(`Full Address of Company/College with postal code - ${n}`, d[`bg${n}_address`])}
+            ${f(`Email of Company/College - ${n}`, d[`bg${n}_email`])}
+            ${f(`Contact/Mobile number of Company/College - ${n}`, d[`bg${n}_phone`])}
+            ${f(`Designation in Company/College - ${n}`, d[`bg${n}_role`])}
+            ${f(`Reporting authority in the Company/College - ${n}`, d[`bg${n}_authority`])}
+            ${f(`Reason for leaving Company/College - ${n}`, d[`bg${n}_reason`])}
+            ${f(`From date when he started working/education in this Company/College - ${n} (dd-mm-yyyy)`, d[`bg${n}_from`])}
+            ${f(`Till/end date when he worked/studied in this Company/College - ${n} (dd-mm-yyyy)`, d[`bg${n}_till`])}
+          `).join('')}
+        </div>
+
+        <h2 class="print-sec-title">HEALTH DETAILS</h2>
+        <div class="print-card">
+          ${f('Disability disclosure', d.disability || 'NO')}
+          ${f('Is the applicant an Registered Disabled ? Y/N', d.registeredDisabled || 'N')}
+          ${f("Does the applicant's health prevent him from fulfilling his duties for the given Job?", d.healthCondition || 'NO')}
+          ${f('Height of the applicant in cm', d.heightCm)}
+          ${f('Weight of the applicant in kgs', d.weightKg)}
+          ${f('Hair Colour of the applicant', d.hairColour)}
+          ${f('Eye Colour of the applicant', d.eyeColour)}
+          ${f('Ethnic origin of the applicant', d.ethnicOrigin)}
+        </div>
+
+        <h2 class="print-sec-title">CHARACTER REFERENCES</h2>
+        <div class="print-card">
+          ${f('Name of Reference - 1', d.ref1Name)}
+          ${f('Address of Reference - 1', d.ref1Address)}
+          ${f('Occupation of Reference - 1', d.ref1Occupation)}
+          ${f('Email of Reference - 1', d.ref1Email)}
+          ${f('How long does the applicant know Reference-1 in count of months', d.ref1Months)}
+          ${f('Mobile number of Reference - 1', d.ref1Mobile)}
+          ${f('Name of Reference - 2', d.ref2Name)}
+          ${f('Address of Reference - 2', d.ref2Address)}
+          ${f('Occupation of Reference - 2', d.ref2Occupation)}
+          ${f('Email of Reference - 2', d.ref2Email)}
+          ${f('How long does the applicant know Reference-2 in count of months', d.ref2Months)}
+          ${f('Mobile number of Reference - 2', d.ref2Mobile)}
+        </div>
+
+        <h2 class="print-sec-title">AVAILABILITY DETAILS</h2>
+        <div class="print-card">
+          ${f('Can you work in COLD STORAGE ? Y/N', d.coldStorage)}
+          ${f('Can you work with PORK ? Y/N', d.pork)}
+          ${f('Can you work with ALCOHOL ? Y/N', d.alcohol)}
+          ${f('Can you work with BEEF ? Y/N', d.beef)}
+          ${f('Can you work on MONDAY ? Y/N', d.availMon)}
+          ${f('Can you work on TUESDAY ? Y/N', d.availTue)}
+          ${f('Can you work on WEDNESDAY ? Y/N', d.availWed)}
+          ${f('Can you work on THURSDAY ? Y/N', d.availThu)}
+          ${f('Can you work on FRIDAY ? Y/N', d.availFri)}
+          ${f('Can you work on SATURDAY ? Y/N', d.availSat)}
+          ${f('Can you work on SUNDAY ? Y/N', d.availSun)}
+          ${f('Periods UNAVAILABLE in next 12 months', d.plannedUnavailability || 'NO')}
+        </div>
       `;
+
+      document.getElementById('directory-view').style.display = 'none';
+      document.getElementById('print-application-view').style.display = 'block';
+      window.scrollTo(0, 0);
     }
 
-    function renderAllTables() {
-      const db = getDB();
-      const allRecords = Object.values(db);
-      document.getElementById('count-applicant').textContent = allRecords.filter(r => (r.directory || 'Applicant') === 'Applicant').length;
-      document.getElementById('count-employee').textContent = allRecords.filter(r => r.directory === 'Employee').length;
+    function closePrintView() {
+      document.getElementById('print-application-view').style.display = 'none';
+      document.getElementById('directory-view').style.display = 'block';
+    }
 
-      const query = document.getElementById('hr-search').value.trim().toLowerCase();
-      const rows = allRecords.filter(r => {
-        if ((r.directory || 'Applicant') !== currentDirectory) return false;
-        if (!query) return true;
-        const blob = `${r.niNumber} ${r.email} ${r.data?.fullName || ''} ${r.data?.passportNumber || ''} ${r.data?.contactNumber || ''}`.toLowerCase();
-        return blob.includes(query);
+    function hrLogout() {
+      localStorage.removeItem('aero_session_role');
+      localStorage.removeItem('aero_session_user');
+      window.location.href = 'index.html';
+    }
+
+    function renderAll() {
+      const db = getDB();
+      const q = (document.getElementById('global-search')?.value || document.getElementById('record-search')?.value || '').trim().toLowerCase();
+      const list = Object.entries(db).filter(([k, r]) => {
+        if ((r.directory || 'Applicant') !== activeDir) return false;
+        if (!q) return true;
+        return `${k} ${r.empId} ${r.userName} ${r.email} ${r.data?.fullName || ''}`.toLowerCase().includes(q);
       });
 
-      // 1. Visa / Passport Expiry Tracker
+      // 1. VISA / PASSPORT EXPIRY TRACKER
       document.getElementById('tbl-expiry').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>VISA Type</th><th>Passport Expiry</th><th>BRP / eVisa Expiry</th><th>Expiry Alert</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+        <thead><tr><th>Employee Id</th><th>Full Name</th><th>Mobile</th><th>Email</th><th>Passport</th><th>BRP</th><th>Update</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          const exp = d.brpExpiry || d.passportExpiry || '';
-          let alertBadge = '<span style="color:#1a7f37;font-weight:700;">Valid</span>';
-          if (exp) {
-            const days = Math.ceil((new Date(exp) - new Date()) / (1000 * 60 * 60 * 24));
-            if (days < 0) alertBadge = '<span style="color:#cf222e;font-weight:700;">EXPIRED</span>';
-            else if (days <= 60) alertBadge = `<span style="color:#9a6700;font-weight:700;">Expires in ${days}d</span>`;
-          }
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.visaType || '-'}</td><td>${d.passportExpiry || '-'}</td><td>${d.brpExpiry || '-'}</td><td>${alertBadge}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
-        }).join('') || '<tr><td colspan="7">No records in this directory. Click "+ Load Sample UK Applicants" or register on index.html.</td></tr>'}</tbody>
+          return `<tr><td>${r.empId || '-'}</td><td>${d.fullName || '-'}</td><td>${d.contactNumber || '-'}</td><td>${r.email || '-'}</td><td>${d.passportExpiry || '0000-00-00'}</td><td>${d.brpExpiry || '0000-00-00'}</td><td><a onclick="openUpdateForm('${k}')">Update</a></td></tr>`;
+        }).join('') || '<tr><td colspan="7">No records yet. Click "+ Load Sample Records" or register an applicant on index.html.</td></tr>'}</tbody>
       `;
 
-      // 2. Background Verification Details (DB - VT Flags)
-      document.getElementById('tbl-verification').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th>${FLAG_KEYS.map(k => `<th>${k}</th>`).join('')}<th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+      // 2. BACKGROUND VERIFICATION DETAILS (DB - VT Pink/Green Matrix)
+      document.getElementById('tbl-bg-matrix').innerHTML = `
+        <thead><tr><th>ID</th><th>NAME</th>${FLAGS.map(fl => `<th>${fl}</th>`).join('')}<th>EDIT</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          const f = r.flags || {};
+          const fl = r.flags || {};
           return `<tr>
-            <td><b>${r.niNumber}</b></td>
-            <td>${d.fullName || '-'}</td>
-            ${FLAG_KEYS.map(k => {
-              const val = f[k] || 'N';
-              return `<td><span class="flag-btn flag-${val}" onclick="cycleFlag('${r.niNumber}','${k}')">${val}</span></td>`;
+            <td>${r.empId || '-'}</td>
+            <td>${d.fullName || r.userName}</td>
+            ${FLAGS.map(code => {
+              const val = fl[code] || 'N';
+              return `<td class="cell-${val}" onclick="toggleFlag('${k}','${code}')" title="Click to toggle N/Y/L/A">${val}</td>`;
             }).join('')}
-            <td>${actionButtons(r.niNumber)}</td>
+            <td><a onclick="openUpdateForm('${k}')">EDIT</a></td>
           </tr>`;
         }).join('')}</tbody>
       `;
 
-      // 3. Passport & Visa Details
-      document.getElementById('tbl-passport').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>Passport No</th><th>VISA Type</th><th>BRP Number</th><th>Share Code</th><th>UK Entry Date</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+      // 3. APPLICANT PASSPORT & VISA DETAILS
+      document.getElementById('tbl-passport-visa').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>Name</th><th>Mobile</th><th>Passport Expiry</th><th>Nationality</th><th>NI number</th><th>Visa Expiry</th><th>VISA Type</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.passportNumber || '-'}</td><td>${d.visaType || '-'}</td><td>${d.brpNumber || '-'}</td><td>${d.shareCode || '-'}</td><td>${d.ukEntryDate || '-'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+          return `<tr><td>${r.empId||'-'}</td><td>${d.fullName||'-'}</td><td>${d.contactNumber||'-'}</td><td>${d.passportExpiry||'-'}</td><td>${d.placeOfBirth||'-'}</td><td>${d.niNumber||r.userName}</td><td>${d.brpExpiry||'-'}</td><td>${d.visaType||'-'}</td></tr>`;
         }).join('')}</tbody>
       `;
 
-      // 4. New Applicant Interview & Record Details
+      // 4. INTERVIEW
       document.getElementById('tbl-interview').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>Phone</th><th>Email</th><th>Interview Status</th><th>5-Yr BG Entries</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+        <thead><tr><th>Employee Id</th><th>User Name</th><th>Full Name</th><th>Mobile</th><th>Update</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          const bgCount = [1,2,3,4,5].filter(n => d[`bg${n}_orgName`]).length;
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.contactNumber || '-'}</td><td>${r.email || '-'}</td><td><b>${r.hrNotes?.interviewStatus || 'Pending'}</b></td><td>${bgCount} / 5 Filled</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+          return `<tr><td>${r.empId||'-'}</td><td>${r.userName}</td><td>${d.fullName||'-'}</td><td>${d.contactNumber||'-'}</td><td><a onclick="openUpdateForm('${k}')">Update</a></td></tr>`;
         }).join('')}</tbody>
       `;
 
-      // 5. Availability Details
+      // 5. RECORD DETAILS (View & Update)
+      document.getElementById('tbl-records').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>User Name</th><th>Full Name</th><th>View</th><th>Update</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
+          const d = r.data || {};
+          return `<tr><td>${r.empId||'-'}</td><td>${r.userName}</td><td>${d.fullName||'-'}</td><td><a onclick="openPrintView('${k}')">View</a></td><td><a onclick="openUpdateForm('${k}')">Update</a></td></tr>`;
+        }).join('')}</tbody>
+      `;
+
+      // 6. AVAILABILITY
       document.getElementById('tbl-availability').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>Cold / Pork / Alc / Beef</th><th>Mon–Sun Availability</th><th>Planned Leave (12M)</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+        <thead><tr><th>ID</th><th>NAME</th><th>COLD</th><th>PORK</th><th>ALCH</th><th>BEEF</th><th>MO</th><th>TU</th><th>WE</th><th>TH</th><th>FR</th><th>SA</th><th>SU</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          const env = `${d.coldStorage||'N'}/${d.pork||'N'}/${d.alcohol||'N'}/${d.beef||'N'}`;
-          const days = `${d.availMon||'Y'}-${d.availTue||'Y'}-${d.availWed||'Y'}-${d.availThu||'Y'}-${d.availFri||'Y'}-${d.availSat||'Y'}-${d.availSun||'Y'}`;
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${env}</td><td>${days}</td><td>${d.plannedUnavailability || 'NONE'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+          return `<tr><td>${r.empId||'-'}</td><td>${d.fullName||'-'}</td><td>${d.coldStorage||'-'}</td><td>${d.pork||'-'}</td><td>${d.alcohol||'-'}</td><td>${d.beef||'-'}</td><td>${d.availMon||'-'}</td><td>${d.availTue||'-'}</td><td>${d.availWed||'-'}</td><td>${d.availThu||'-'}</td><td>${d.availFri||'-'}</td><td>${d.availSat||'-'}</td><td>${d.availSun||'-'}</td></tr>`;
         }).join('')}</tbody>
       `;
 
-      // 6. GSAT Details & IFS / RTW Dates
-      document.getElementById('tbl-training').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>IFS Training Date</th><th>GSAT Date</th><th>RTW Check Date</th><th>BAA Pass</th><th>CSCS</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
-          const d = r.data || {};
-          const n = r.hrNotes || {};
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${n.ifsDate || 'Not Scheduled'}</td><td>${n.gsatDate || 'Pending'}</td><td>${n.rtwCheckDate || 'Pending'}</td><td>${d.baaPass || 'N'}</td><td>${d.cscsLicence || 'N'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
-        }).join('')}</tbody>
+      // 7. GSAT, IFS/RTW, DBS/PCC, BANKING, ADDITIONAL
+      document.getElementById('tbl-gsat').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>Name</th><th>GSAT Expiry Date</th><th>GSAT Certificate number</th><th>GSAT Training Date</th></tr></thead>
+        <tbody>${list.map(([k, r]) => `<tr><td>${r.empId||'-'}</td><td>${r.data?.fullName||'-'}</td><td>${r.gsatExpiry||'0000-00-00'}</td><td>${r.gsatCert||'-'}</td><td>${r.gsatDate||'0000-00-00'}</td></tr>`).join('')}</tbody>
       `;
-
-      // 7. DBS & PCC Details
-      document.getElementById('tbl-dbs').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>DBS Status</th><th>DBS File</th><th>PCC Status</th><th>PCC File</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
-          const d = r.data || {};
-          const n = r.hrNotes || {};
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td><b>${n.dbsStatus || d.dbsStatus || 'Pending'}</b></td><td>${d.docDBS || '-'}</td><td><b>${n.pccStatus || d.pccStatus || 'Pending'}</b></td><td>${d.docPCC || '-'}</td><td>${actionButtons(r.niNumber)}</td></tr>`;
-        }).join('')}</tbody>
+      document.getElementById('tbl-ifs-rtw').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>Name</th><th>Compliance</th><th>IFS</th><th>RTW number</th><th>RTW Date</th></tr></thead>
+        <tbody>${list.map(([k, r]) => `<tr><td>${r.empId||'-'}</td><td>${r.data?.fullName||'-'}</td><td>${r.complianceDt||'0000-00-00'}</td><td>${r.ifsDt||'0000-00-00'}</td><td>${r.data?.visaType||'PENDING'}</td><td>${r.rtwDt||'0000-00-00'}</td></tr>`).join('')}</tbody>
       `;
-
-      // 8. Banking & Additional Details
+      document.getElementById('tbl-dbs-pcc').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>Name</th><th>DBS NO</th><th>DBS DATE</th><th>PCC NO</th><th>PCC ISSUE DATE</th></tr></thead>
+        <tbody>${list.map(([k, r]) => `<tr><td>${r.empId||'-'}</td><td>${r.data?.fullName||'-'}</td><td>${r.dbsNo||'0000-00-00'}</td><td>${r.dbsDt||'0000-00-00'}</td><td>${r.pccNo||'0000-00-00'}</td><td>${r.pccDt||'0000-00-00'}</td></tr>`).join('')}</tbody>
+      `;
       document.getElementById('tbl-banking').innerHTML = `
-        <thead><tr><th>NI Number</th><th>Full Name</th><th>Bank Name</th><th>Account No</th><th>Sort Code</th><th>Driving Licence</th><th>Emergency Contact</th><th>Actions</th></tr></thead>
-        <tbody>${rows.map(r => {
+        <thead><tr><th>Employee Id</th><th>Name</th><th>Bank Name</th><th>Account number</th><th>Account Name</th><th>Sort code</th><th>National Insurance</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
           const d = r.data || {};
-          return `<tr><td><b>${r.niNumber}</b></td><td>${d.fullName || '-'}</td><td>${d.bankName || '-'}</td><td>${d.bankAccountNumber || '-'}</td><td>${d.sortCode || '-'}</td><td>${d.drivingLicense || '-'}</td><td>${d.emergencyName || '-'} (${d.emergencyPhone || '-'})</td><td>${actionButtons(r.niNumber)}</td></tr>`;
+          return `<tr><td>${r.empId||'-'}</td><td>${d.fullName||'-'}</td><td>${d.bankName||'-'}</td><td>${d.bankAccountNumber||'-'}</td><td>${d.bankAccountName||'-'}</td><td>${d.sortCode||'-'}</td><td>${d.niNumber||r.userName}</td></tr>`;
+        }).join('')}</tbody>
+      `;
+      document.getElementById('tbl-additional').innerHTML = `
+        <thead><tr><th>Employee Id</th><th>Name</th><th>Date of Birth</th><th>Country of Birth</th><th>Emergency Ct. Name</th><th>Emergency Ct. Number</th><th>Emergency Ct. Address</th><th>Emergency Ct. Relation</th></tr></thead>
+        <tbody>${list.map(([k, r]) => {
+          const d = r.data || {};
+          return `<tr><td>${r.empId||'-'}</td><td>${d.fullName||'-'}</td><td>${d.dob||'-'}</td><td>${d.placeOfBirth||'-'}</td><td>${d.emergencyName||'-'}</td><td>${d.emergencyPhone||'-'}</td><td>${d.emergencyAddress||'-'}</td><td>${d.emergencyRelation||'-'}</td></tr>`;
         }).join('')}</tbody>
       `;
     }
 
-    function seedDemoApplicants() {
+    function loadSampleRecords() {
       const db = getDB();
-      db['BN102966C'] = {
-        niNumber: 'BN102966C',
-        email: 'ahmed.khan@demo.co.uk',
+      db['BG9887239A'] = {
+        empId: 2995,
+        userName: 'BG9887239A',
+        email: 'sksif7507@gmail.com',
         directory: 'Applicant',
-        flags: { DB:'A', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'L', IW:'Y', ST:'Y', IF:'N', GS:'N', VT:'N' },
-        hrNotes: { interviewStatus:'Passed', ifsDate:'2026-12-20', gsatDate:'', rtwCheckDate:'2026-12-10', dbsStatus:'Applied - Waiting (10-15 Days)', pccStatus:'Uploaded' },
+        flags: { DB:'N', CR:'N', RT:'N', BK:'N', NI:'N', AD:'N', BG:'N', IW:'N', ST:'N', IF:'N', GS:'N', VT:'N' },
         data: {
-          niNumber:'BN102966C', fullName:'Mohammed Ahmed Khan', gender:'Male', contactNumber:'07400112233',
-          dob:'1998-05-14', placeOfBirth:'Hyderabad, India', drivingLicense:'NO', baaPass:'N', cscsLicence:'N',
-          highestQualification:'BTech Mechanical', passoutYear:'2021', institutionName:'JNTU Hyderabad',
-          currentAddress:'42 Cranford Lane, Hounslow, TW5 9ER', currentAddressFrom:'2023-09-01',
-          emergencyName:'Imran Khan', emergencyPhone:'07400998877', emergencyRelation:'Brother', emergencyAddress:'42 Cranford Lane, TW5 9ER',
-          passportNumber:'Z5489210', passportExpiry:'2031-08-19', visaType:'PSW', brpNumber:'RL9928371', brpExpiry:'2027-01-15',
-          ukEntryDate:'2022-01-10', shareCode:'W9X-23K-88P',
-          bankName:'Monzo Bank', bankAccountName:'Mohammed Ahmed Khan', bankAccountNumber:'88374612', sortCode:'04-00-04', branchDetails:'London',
-          ref1Name:'Tariq Mahmood', ref1Occupation:'Warehouse Supervisor', ref1Email:'tariq@logistics-uk.co.uk', ref1Mobile:'07711223344', ref1Months:'24', ref1Address:'Southall, London',
-          ref2Name:'Sarah Jenkins', ref2Occupation:'Store Manager', ref2Email:'s.jenkins@retail-uk.co.uk', ref2Mobile:'07755667788', ref2Months:'18', ref2Address:'Hounslow, London',
-          coldStorage:'Y', pork:'N', alcohol:'N', beef:'N', availMon:'Y', availTue:'Y', availWed:'Y', availThu:'Y', availFri:'Y', availSat:'Y', availSun:'N',
-          bg1_type:'Employment', bg1_orgName:'Heathrow Cargo Handlers Ltd', bg1_email:'hr@heathrowcargo-demo.co.uk', bg1_from:'2024-02-01', bg1_till:'2026-11-30',
-          bg2_type:'Education', bg2_orgName:'University of West London', bg2_email:'registry@uwl-demo.ac.uk', bg2_from:'2022-01-15', bg2_till:'2023-12-20',
-          dbsStatus:'Applied - Waiting (10-15 Days)', pccStatus:'Uploaded', docPCC:'pcc_certificate.pdf'
+          fullName: 'SHAIKH KAIF', gender: 'Male', contactNumber: '8698872394', dob: '2002-08-29', placeOfBirth: 'Degloor',
+          drivingLicense: 'NO', baaPass: 'N', cscsLicence: 'N', highestQualification: 'DIPLOMA IN MECHANICAL ENGINEERING',
+          passoutYear: '2021', institutionName: 'GOVERMET POLYTECHNIC NANDED',
+          currentAddress: '10-3-12/2, opp. King\'s Restaurant, beside Hasan Hotel, Royal Colony, Mehdipatnam, Hyderabad, Telangana 500006, INDIA',
+          currentAddressFrom: '2026-09-21', prevAddress: '127 Gumbad Base Rd, Siddhart Nagar, Deglur, 431717, INDIA',
+          prevAddressFrom: '2005-01-20', prevAddressTill: '2026-09-21',
+          emergencyName: 'SOHAIL KHAN', emergencyPhone: '8625867805', emergencyAddress: '9-10-271/B, Resala Bazar, Golconda Fort, Hyderabad, Telangana 500008, INDIA', emergencyRelation: 'BROTHER',
+          niNumber: 'BG9887239A', passportNumber: 'NA', visaType: 'PSW',
+          bankAccountNumber: '36042597680', bankAccountName: 'SHAIKH KAIF SHAIKH JALEEL', bankName: 'STATE BANK OF INDIA', sortCode: 'SBIN000367', branchDetails: 'NO',
+          disability: 'NO', registeredDisabled: 'N', healthCondition: 'NO', heightCm: '160', weightKg: '58', hairColour: 'BLACK', eyeColour: 'BROWN', ethnicOrigin: 'INDIAN',
+          ref1Name: 'SHAIKH SALMAN', ref1Address: '64, Street No 9 Aditya Nagar Colony, Toli Chowki, Hyderabad, 500008, India', ref1Occupation: 'MEDICAL CODER', ref1Email: 'skssalman7777@gmail.com', ref1Months: '120', ref1Mobile: '9896485221',
+          ref2Name: 'ARBAAZ DESHMUKH', ref2Address: '64, Street No 9 Aditya Nagar Colony, Toli Chowki, Hyderabad, 500008, India', ref2Occupation: 'CIVIL ENGINEER', ref2Email: 'arbaazdeshmukh1114@gmail.com', ref2Months: '110', ref2Mobile: '9172524029',
+          coldStorage: 'N', pork: 'N', alcohol: 'N', beef: 'N', availMon: 'Y', availTue: 'Y', availWed: 'Y', availThu: 'Y', availFri: 'Y', availSat: 'N', availSun: 'N',
+          bg1_orgName: 'MAULANA ABDUL KALAM AAZAD URDU HIGH SCHO', bg1_address: '23, Street No 4, Ziya Colony, Deglur, 431717, INDIA', bg1_email: 'NA', bg1_phone: '9766368887', bg1_role: 'STUDENT', bg1_authority: 'PRINCIPAL', bg1_reason: 'EDUCATION COMPLETED', bg1_from: '2008-03-22', bg1_till: '2018-03-09',
+          bg2_orgName: 'GOVERNMENT POLYTECHNIC, NANDED', bg2_address: '198 Street No 07, Baba Nagar, Nanded, 431602, INDIA', bg2_email: 'ggpnd@govned.ac.in', bg2_phone: '9865943715', bg2_role: 'MECHANICAL ENGINEERING', bg2_authority: 'HEAD OF DEPARTMENT', bg2_reason: 'EDUCATION COMPLETED', bg2_from: '2018-08-22', bg2_till: '2021-08-31'
         }
       };
-      db['JK884120A'] = {
-        niNumber: 'JK884120A',
-        email: 'david.smith@demo.co.uk',
+      db['ASMA1'] = {
+        empId: 127,
+        userName: 'ASMA1',
+        email: 'asmashireen1977@gmail.com',
         directory: 'Employee',
-        flags: { DB:'Y', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'Y', IW:'Y', ST:'Y', IF:'Y', GS:'Y', VT:'Y' },
-        hrNotes: { interviewStatus:'Passed', ifsDate:'2026-11-12', gsatDate:'2026-11-15', rtwCheckDate:'2026-11-05', dbsStatus:'Uploaded', pccStatus:'Not Applicable' },
+        complianceDt: '2022-08-12', ifsDt: '2024-08-22', rtwDt: '2024-01-01', dbsNo: '001083253341', dbsDt: '2022-08-12', pccNo: 'BRITISH',
+        flags: { DB:'Y', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'Y', IW:'Y', ST:'Y', IF:'Y', GS:'N', VT:'Y' },
         data: {
-          niNumber:'JK884120A', fullName:'David Arthur Smith', gender:'Male', contactNumber:'07911445566',
-          dob:'1992-11-03', placeOfBirth:'Birmingham, UK', drivingLicense:'SMITH921103DA9IJ', baaPass:'Y', cscsLicence:'Y',
-          highestQualification:'A-Levels', passoutYear:'2010', institutionName:'Solihull Sixth Form',
-          currentAddress:'18 Bath Road, Slough, SL1 3SA', currentAddressFrom:'2019-04-01',
-          passportNumber:'531908442', passportExpiry:'2032-03-11', visaType:'BRITISH CITIZEN',
-          bankName:'Barclays', bankAccountName:'David A Smith', bankAccountNumber:'44129870', sortCode:'20-78-58', branchDetails:'Slough High St',
-          coldStorage:'Y', pork:'Y', alcohol:'Y', beef:'Y', availMon:'Y', availTue:'Y', availWed:'Y', availThu:'Y', availFri:'Y', availSat:'Y', availSun:'Y',
-          bg1_type:'Employment', bg1_orgName:'Menzies Aviation UK', bg1_email:'vetting@menzies-demo.co.uk', bg1_from:'2021-06-01', bg1_till:'2026-10-15',
-          dbsStatus:'Uploaded', docDBS:'dbs_clear_2026.pdf'
+          fullName: 'ASMA SHIREEN', contactNumber: '7988747758', dob: '1977-07-20', placeOfBirth: 'INDIA',
+          passportNumber: '123406504', passportExpiry: '2031-03-08', visaType: 'BRITISH', niNumber: 'SG735453B',
+          currentAddress: '14 BEECHWOOD AVENUE HAYES MIDDLESEX UB31JN',
+          bankName: 'LLOYDS BANK', bankAccountNumber: '56803068', bankAccountName: 'ASMA SHIREEN', sortCode: '77-91-45'
         }
       };
       saveDB(db);
-      renderAllTables();
+      renderAll();
     }
 
-    function exportCSV() {
+    function downloadCSV() {
       const rows = Object.values(getDB());
-      const headers = ['NI Number', 'Directory', 'Full Name', 'Email', 'Phone', 'VISA Type', 'Passport Expiry', 'BRP Expiry', ...FLAG_KEYS];
-      const csv = [headers.join(',')].concat(rows.map(r => {
-        const d = r.data || {};
-        const f = r.flags || {};
-        return [r.niNumber, r.directory || 'Applicant', `"${d.fullName || ''}"`, r.email || '', d.contactNumber || '', d.visaType || '', d.passportExpiry || '', d.brpExpiry || '', ...FLAG_KEYS.map(k => f[k] || 'N')].join(',');
-      })).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
+      const csv = ['EmpId,UserId,Name,Mobile,Email,Passport,VISA,NI']
+        .concat(rows.map(r => `${r.empId},${r.userName},"${r.data?.fullName||''}",${r.data?.contactNumber||''},${r.email||''},${r.data?.passportNumber||''},${r.data?.visaType||''},${r.data?.niNumber||r.userName}`))
+        .join('\n');
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `skyline_${currentDirectory.toLowerCase()}_tracker.csv`;
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'aero_employee_list.csv';
       a.click();
     }
 
-    window.addEventListener('DOMContentLoaded', renderAllTables);
+    window.addEventListener('DOMContentLoaded', () => {
+      const dir = new URLSearchParams(window.location.search).get('dir');
+      switchHRView(dir === 'employee' ? 'employee' : 'applicant');
+    });
   </script>
 </body>
 </html>
