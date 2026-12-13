@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aero Associated – HR Directory & Print Application</title>
+  <title>Skyline Logistics – HR Directory &amp; Print Application</title>
   <style>
     :root {
       --teal: #35c9a8;
@@ -18,7 +18,7 @@
     a { text-decoration: none; color: #007bff; cursor: pointer; }
     a:hover { text-decoration: underline; }
 
-    /* Exact Black Top Navbar (Matches 06:12) */
+    /* Exact Black Top Navbar */
     header {
       background: #000000;
       color: #ffffff;
@@ -85,7 +85,7 @@
     .dir-banner h1 { font-size: 1.85rem; font-weight: 700; color: #333; letter-spacing: 0.5px; }
     .main-wrap { max-width: 1160px; margin: 28px auto; padding: 0 20px; }
 
-    /* Pink Important Message Box (Matches 06:12, 09:32) */
+    /* Pink Important Message Box */
     .important-box {
       background: var(--pink-alert);
       border: 1px solid #f5c6cb;
@@ -113,7 +113,7 @@
     }
     .btn-grey:hover { background: #e2e2e2; }
 
-    /* DataTable Wrapper & Styling (Matches 06:16 - 11:10) */
+    /* DataTable Wrapper & Styling */
     .dt-section { margin-bottom: 42px; }
     .dt-section h2 { font-size: 1.65rem; font-weight: 400; margin-bottom: 14px; color: #222; text-transform: uppercase; }
     .dt-controls {
@@ -127,8 +127,8 @@
     }
     .dt-controls input { padding: 5px 8px; border: 1px solid #ccc; }
     .table-scroll { width: 100%; overflow-x: auto; }
-    table.aero-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    table.aero-table th {
+    table.portal-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.portal-table th {
       background: #ffffff;
       border: 1px solid #dcdcdc;
       padding: 10px 10px;
@@ -137,15 +137,15 @@
       color: #222;
       white-space: nowrap;
     }
-    table.aero-table td {
+    table.portal-table td {
       border: 1px solid #dcdcdc;
       padding: 9px 10px;
       color: #333;
       white-space: nowrap;
     }
-    table.aero-table tbody tr:nth-child(odd) { background: #f9f9f9; }
+    table.portal-table tbody tr:nth-child(odd) { background: #f9f9f9; }
 
-    /* Pink & Green Verification Cells (Matches 06:32 & 10:22) */
+    /* Pink & Green Verification Cells */
     td.cell-N, td.cell-L, td.cell-A {
       background: var(--pink-cell) !important;
       text-align: center;
@@ -159,11 +159,11 @@
       cursor: pointer;
     }
 
-    /* Legend Table (Matches 06:30 & 10:18) */
+    /* Legend Table */
     .legend-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 0.84rem; }
     .legend-table td { border: 1px solid #dcdcdc; padding: 9px 12px; width: 25%; }
 
-    /* Manager Print Application View (Matches 07:26 - 08:26) */
+    /* Manager Print Application View */
     #print-application-view { display: none; max-width: 920px; margin: 30px auto; padding: 0 20px 50px; }
     .print-sec-title { text-align: center; font-size: 1.65rem; font-weight: 400; margin: 28px 0 14px; text-transform: uppercase; }
     .print-card { border: 1px solid #e0e0e0; background: #fff; padding: 24px 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
@@ -191,7 +191,7 @@
 
   <header>
     <div class="logo-circle" onclick="window.location.href='index.html'">
-      <span>AERO</span>ASSOCIATED
+      <span>SKYLINE</span>LOGISTICS
     </div>
     <nav>
       <ul>
@@ -202,7 +202,7 @@
           <div class="dropdown-box">
             <a onclick="switchHRView('applicant')">Applicant Directory</a>
             <a onclick="switchHRView('employee')">Employee Directory</a>
-            <a onclick="switchHRView('documents')">Aero Document Uploads</a>
+            <a onclick="switchHRView('documents')">Document Uploads</a>
             <a onclick="hrLogout()">Logout</a>
           </div>
         </li>
@@ -214,7 +214,7 @@
   <!-- DIRECTORY VIEW (Applicant Directory & Employee Directory) -->
   <div id="directory-view">
     <div class="dir-banner">
-      <h1 id="dir-heading">AERO ASSOCIATED – NEW APPLICANT DIRECTORY</h1>
+      <h1 id="dir-heading">SKYLINE LOGISTICS – NEW APPLICANT DIRECTORY</h1>
       <div style="display:flex; gap:10px;">
         <button class="btn-grey" onclick="loadSampleRecords()">+ Load Sample Records</button>
         <button class="btn-grey" onclick="switchHRView('applicant')">Applicant Directory</button>
@@ -223,10 +223,10 @@
     </div>
 
     <div class="main-wrap">
-      <!-- Important Message & Month Filter (Matches 06:12) -->
+      <!-- Important Message & Month Filter -->
       <div class="important-box">
         <h3>Important Message</h3>
-        <p>Below Records need yor attention. Either their passports or visas have been expired or will be expired in the next 3 months. Please check with the applicants and update the records.</p>
+        <p>Below Records need your attention. Either their passports or visas have expired or will expire in the next 3 months. Please check with the applicants and update the records.</p>
         <p>Click on Update button adjacent to the row and change the passport, visa details to new ones.</p>
       </div>
 
@@ -243,14 +243,14 @@
           <div>Show <select><option>10</option><option>25</option><option>50</option></select> entries</div>
           <div>Search: <input type="text" id="global-search" oninput="renderAll()" /></div>
         </div>
-        <div class="table-scroll"><table class="aero-table" id="tbl-expiry"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-expiry"></table></div>
       </div>
 
-      <!-- Employee-only GSAT Expiry & CSV Export (Matches 09:44 - 09:50) -->
+      <!-- Employee-only GSAT Expiry & CSV Export -->
       <div id="employee-extra-top" style="display:none;">
         <div class="dt-section">
           <h2>GSAT EXPIRY TRACKER</h2>
-          <div class="table-scroll"><table class="aero-table" id="tbl-gsat-exp"></table></div>
+          <div class="table-scroll"><table class="portal-table" id="tbl-gsat-exp"></table></div>
         </div>
         <div class="dt-section">
           <h2>DOWNLOAD CSV LIST</h2>
@@ -258,7 +258,7 @@
         </div>
       </div>
 
-      <!-- NOTES FOR BELOW TABLE (Matches 06:30 & 10:18) -->
+      <!-- NOTES FOR BELOW TABLE -->
       <p style="font-weight:700; margin-bottom:8px;">NOTES FOR BELOW TABLE</p>
       <table class="legend-table">
         <tr>
@@ -282,74 +282,74 @@
         <tr>
           <td>* Y - Completed</td>
           <td>* N - Not completed</td>
-          <td>* L - Letter/ ex-employee</td>
+          <td>* L - Letter / ex-employee</td>
           <td>* A - Applied and acknowledged</td>
         </tr>
       </table>
 
-      <!-- 2. NEW APPLICANT / EMPLOYEE BACKGROUND VERIFICATION DETAILS (Matches 06:32 & 10:22) -->
+      <!-- 2. NEW APPLICANT / EMPLOYEE BACKGROUND VERIFICATION DETAILS -->
       <div class="dt-section">
         <h2 id="bg-matrix-title">NEW APPLICANT BACKGROUND VERIFICATION DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-bg-matrix"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-bg-matrix"></table></div>
       </div>
 
       <!-- 3. APPLICANT PASSPORT & VISA DETAILS -->
       <div class="dt-section">
         <h2>APPLICANT PASSPORT &amp; VISA DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-passport-visa"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-passport-visa"></table></div>
       </div>
 
-      <!-- 4. AERO ASSOCIATED NEW APPLICANT INTERVIEW -->
+      <!-- 4. NEW APPLICANT INTERVIEW -->
       <div class="dt-section">
-        <h2>AERO ASSOCIATED NEW APPLICANT INTERVIEW</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-interview"></table></div>
+        <h2>SKYLINE LOGISTICS NEW APPLICANT INTERVIEW</h2>
+        <div class="table-scroll"><table class="portal-table" id="tbl-interview"></table></div>
       </div>
 
-      <!-- 5. NEW APPLICANT RECORD DETAILS (View & Update links - Matches 06:58 & 07:14) -->
+      <!-- 5. NEW APPLICANT RECORD DETAILS (View & Update links) -->
       <div class="dt-section">
         <h2 id="record-details-title">NEW APPLICANT RECORD DETAILS</h2>
         <div class="dt-controls">
           <div>Show <select><option>10</option></select> entries</div>
           <div>Search: <input type="text" id="record-search" oninput="renderAll()" placeholder="Search name or NI..." /></div>
         </div>
-        <div class="table-scroll"><table class="aero-table" id="tbl-records"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-records"></table></div>
       </div>
 
-      <!-- 6. APPLICANT AVAILABILITY DETAILS (Matches 07:06) -->
+      <!-- 6. APPLICANT AVAILABILITY DETAILS -->
       <div class="dt-section">
         <h2>APPLICANT AVAILABILITY DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-availability"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-availability"></table></div>
       </div>
 
-      <!-- 7. GSAT, IFS/RTW, DBS/PCC, BANKING & ADDITIONAL DETAILS (Matches 10:14 - 11:02) -->
+      <!-- 7. GSAT, IFS/RTW, DBS/PCC, BANKING & ADDITIONAL DETAILS -->
       <div class="dt-section">
         <h2>APPLICANT GSAT DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-gsat"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-gsat"></table></div>
       </div>
 
       <div class="dt-section">
         <h2>APPLICANT IFS RTW DATES</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-ifs-rtw"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-ifs-rtw"></table></div>
       </div>
 
       <div class="dt-section">
         <h2>APPLICANT DBS &amp; PCC DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-dbs-pcc"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-dbs-pcc"></table></div>
       </div>
 
       <div class="dt-section">
         <h2>EMPLOYEE BANKING DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-banking"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-banking"></table></div>
       </div>
 
       <div class="dt-section">
         <h2>EMPLOYEE ADDITIONAL DETAILS</h2>
-        <div class="table-scroll"><table class="aero-table" id="tbl-additional"></table></div>
+        <div class="table-scroll"><table class="portal-table" id="tbl-additional"></table></div>
       </div>
     </div>
   </div>
 
-  <!-- MANAGER PRINT APPLICATION VIEW (Exact Match to 07:26 - 08:26) -->
+  <!-- MANAGER PRINT APPLICATION VIEW -->
   <div id="print-application-view">
     <div id="print-fields-mount"></div>
     <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
@@ -362,18 +362,17 @@
     <div class="footer-grid">
       <div>
         <h4>ADDRESS LIST</h4>
-        <p>Aero Associated Services Group Ltd. 611, Sipson Road, West Drayton, Heathrow Airport Middlesex, UK UB7 0JD</p>
-        <p>(+44) 85881279070, 7776188469</p>
-        <p>hr@aeroassociated.com</p>
+        <p>Skyline Aviation &amp; Logistics Group Ltd. 100 Airport Way, Demo Business Park, London, UK UB7 0XX</p>
+        <p>(+44) 20 7946 0100, (+44) 7700 900123</p>
+        <p>hr@demo-staffing.co.uk</p>
       </div>
       <div>
         <h4>SOCIAL NETWORKS</h4>
         <ul>
-          <li>f &nbsp; Aero-Associated-Services-Group-Ltd</li>
-          <li>&#128038; &nbsp; @aeroassociates</li>
-          <li>in &nbsp; aero_associates</li>
-          <li>g+ &nbsp; aeroassociates</li>
-          <li>&#128247; &nbsp; aeroassociates</li>
+          <li>f &nbsp; Skyline-Logistics-UK-Demo</li>
+          <li>&#128038; &nbsp; @skylinelogistics_demo</li>
+          <li>in &nbsp; skyline_logistics_demo</li>
+          <li>&#128247; &nbsp; skylinelogistics_demo</li>
         </ul>
       </div>
       <div>
@@ -387,7 +386,7 @@
         </ul>
       </div>
       <div>
-        <h3 style="color:#fff; font-size:1.5rem; margin-bottom:12px;">Aero Associated Inc</h3>
+        <h3 style="color:#fff; font-size:1.5rem; margin-bottom:12px;">Skyline Logistics Ltd</h3>
         <p>"To be the UK's foremost supplier of security, aviation, business support and logistics services."</p>
       </div>
     </div>
@@ -398,21 +397,21 @@
     const CYCLE = ['N', 'Y', 'L', 'A'];
     let activeDir = 'Applicant';
 
-    function getDB() { return JSON.parse(localStorage.getItem('aero_records_db') || '{}'); }
-    function saveDB(db) { localStorage.setItem('aero_records_db', JSON.stringify(db)); }
+    function getDB() { return JSON.parse(localStorage.getItem('skyline_records_db') || '{}'); }
+    function saveDB(db) { localStorage.setItem('skyline_records_db', JSON.stringify(db)); }
 
     function switchHRView(mode) {
       document.getElementById('print-application-view').style.display = 'none';
       document.getElementById('directory-view').style.display = 'block';
       if (mode === 'employee') {
         activeDir = 'Employee';
-        document.getElementById('dir-heading').textContent = 'EMPLOYEE DIRECTORY – AERO ASSOCIATED SOL. PVT. LTD.';
+        document.getElementById('dir-heading').textContent = 'EMPLOYEE DIRECTORY – SKYLINE LOGISTICS LTD.';
         document.getElementById('bg-matrix-title').textContent = 'EMPLOYEE BACKGROUND VERIFICATION DETAILS';
         document.getElementById('record-details-title').textContent = 'EMPLOYEE RECORD DETAILS';
         document.getElementById('employee-extra-top').style.display = 'block';
       } else {
         activeDir = 'Applicant';
-        document.getElementById('dir-heading').textContent = 'AERO ASSOCIATED – NEW APPLICANT DIRECTORY';
+        document.getElementById('dir-heading').textContent = 'SKYLINE LOGISTICS – NEW APPLICANT DIRECTORY';
         document.getElementById('bg-matrix-title').textContent = 'NEW APPLICANT BACKGROUND VERIFICATION DETAILS';
         document.getElementById('record-details-title').textContent = 'NEW APPLICANT RECORD DETAILS';
         document.getElementById('employee-extra-top').style.display = 'none';
@@ -426,7 +425,6 @@
       if (!db[key].flags) db[key].flags = {};
       const curr = db[key].flags[flag] || 'N';
       db[key].flags[flag] = CYCLE[(CYCLE.indexOf(curr) + 1) % CYCLE.length];
-      // Auto-promote to Employee Directory when VT = Y
       if (flag === 'VT' && db[key].flags[flag] === 'Y') {
         db[key].directory = 'Employee';
       }
@@ -514,7 +512,7 @@
         <h2 class="print-sec-title">HEALTH DETAILS</h2>
         <div class="print-card">
           ${f('Disability disclosure', d.disability || 'NO')}
-          ${f('Is the applicant an Registered Disabled ? Y/N', d.registeredDisabled || 'N')}
+          ${f('Is the applicant a Registered Disabled ? Y/N', d.registeredDisabled || 'N')}
           ${f("Does the applicant's health prevent him from fulfilling his duties for the given Job?", d.healthCondition || 'NO')}
           ${f('Height of the applicant in cm', d.heightCm)}
           ${f('Weight of the applicant in kgs', d.weightKg)}
@@ -567,8 +565,8 @@
     }
 
     function hrLogout() {
-      localStorage.removeItem('aero_session_role');
-      localStorage.removeItem('aero_session_user');
+      localStorage.removeItem('skyline_session_role');
+      localStorage.removeItem('skyline_session_user');
       window.location.href = 'index.html';
     }
 
@@ -675,42 +673,42 @@
 
     function loadSampleRecords() {
       const db = getDB();
-      db['BG9887239A'] = {
-        empId: 2995,
-        userName: 'BG9887239A',
-        email: 'sksif7507@gmail.com',
+      db['AB123456C'] = {
+        empId: 3001,
+        userName: 'AB123456C',
+        email: 'john.doe@demo-staffing.co.uk',
         directory: 'Applicant',
-        flags: { DB:'N', CR:'N', RT:'N', BK:'N', NI:'N', AD:'N', BG:'N', IW:'N', ST:'N', IF:'N', GS:'N', VT:'N' },
+        flags: { DB:'A', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'L', IW:'Y', ST:'N', IF:'N', GS:'N', VT:'N' },
         data: {
-          fullName: 'SHAIKH KAIF', gender: 'Male', contactNumber: '8698872394', dob: '2002-08-29', placeOfBirth: 'Degloor',
-          drivingLicense: 'NO', baaPass: 'N', cscsLicence: 'N', highestQualification: 'DIPLOMA IN MECHANICAL ENGINEERING',
-          passoutYear: '2021', institutionName: 'GOVERMET POLYTECHNIC NANDED',
-          currentAddress: '10-3-12/2, opp. King\'s Restaurant, beside Hasan Hotel, Royal Colony, Mehdipatnam, Hyderabad, Telangana 500006, INDIA',
-          currentAddressFrom: '2026-09-21', prevAddress: '127 Gumbad Base Rd, Siddhart Nagar, Deglur, 431717, INDIA',
-          prevAddressFrom: '2005-01-20', prevAddressTill: '2026-09-21',
-          emergencyName: 'SOHAIL KHAN', emergencyPhone: '8625867805', emergencyAddress: '9-10-271/B, Resala Bazar, Golconda Fort, Hyderabad, Telangana 500008, INDIA', emergencyRelation: 'BROTHER',
-          niNumber: 'BG9887239A', passportNumber: 'NA', visaType: 'PSW',
-          bankAccountNumber: '36042597680', bankAccountName: 'SHAIKH KAIF SHAIKH JALEEL', bankName: 'STATE BANK OF INDIA', sortCode: 'SBIN000367', branchDetails: 'NO',
-          disability: 'NO', registeredDisabled: 'N', healthCondition: 'NO', heightCm: '160', weightKg: '58', hairColour: 'BLACK', eyeColour: 'BROWN', ethnicOrigin: 'INDIAN',
-          ref1Name: 'SHAIKH SALMAN', ref1Address: '64, Street No 9 Aditya Nagar Colony, Toli Chowki, Hyderabad, 500008, India', ref1Occupation: 'MEDICAL CODER', ref1Email: 'skssalman7777@gmail.com', ref1Months: '120', ref1Mobile: '9896485221',
-          ref2Name: 'ARBAAZ DESHMUKH', ref2Address: '64, Street No 9 Aditya Nagar Colony, Toli Chowki, Hyderabad, 500008, India', ref2Occupation: 'CIVIL ENGINEER', ref2Email: 'arbaazdeshmukh1114@gmail.com', ref2Months: '110', ref2Mobile: '9172524029',
-          coldStorage: 'N', pork: 'N', alcohol: 'N', beef: 'N', availMon: 'Y', availTue: 'Y', availWed: 'Y', availThu: 'Y', availFri: 'Y', availSat: 'N', availSun: 'N',
-          bg1_orgName: 'MAULANA ABDUL KALAM AAZAD URDU HIGH SCHO', bg1_address: '23, Street No 4, Ziya Colony, Deglur, 431717, INDIA', bg1_email: 'NA', bg1_phone: '9766368887', bg1_role: 'STUDENT', bg1_authority: 'PRINCIPAL', bg1_reason: 'EDUCATION COMPLETED', bg1_from: '2008-03-22', bg1_till: '2018-03-09',
-          bg2_orgName: 'GOVERNMENT POLYTECHNIC, NANDED', bg2_address: '198 Street No 07, Baba Nagar, Nanded, 431602, INDIA', bg2_email: 'ggpnd@govned.ac.in', bg2_phone: '9865943715', bg2_role: 'MECHANICAL ENGINEERING', bg2_authority: 'HEAD OF DEPARTMENT', bg2_reason: 'EDUCATION COMPLETED', bg2_from: '2018-08-22', bg2_till: '2021-08-31'
+          fullName: 'JOHN DOE', gender: 'Male', contactNumber: '07700900111', dob: '1997-04-12', placeOfBirth: 'London, UK',
+          drivingLicense: 'NO', baaPass: 'N', cscsLicence: 'N', highestQualification: 'BSc Logistics',
+          passoutYear: '2020', institutionName: 'Demo University London',
+          currentAddress: '12 Sample Street, Hounslow, London, TW3 1AA, UK',
+          currentAddressFrom: '2022-05-01', prevAddress: '45 Demo Road, Slough, SL1 2BB, UK',
+          prevAddressFrom: '2018-01-01', prevAddressTill: '2022-04-30',
+          emergencyName: 'MARK DOE', emergencyPhone: '07700900222', emergencyAddress: '12 Sample Street, Hounslow, TW3 1AA', emergencyRelation: 'BROTHER',
+          niNumber: 'AB123456C', passportNumber: 'P12345678', passportExpiry: '2030-06-15', visaType: 'PSW', brpExpiry: '2027-02-20',
+          bankAccountNumber: '12345678', bankAccountName: 'JOHN DOE', bankName: 'DEMO UK BANK', sortCode: '20-00-00', branchDetails: 'London',
+          disability: 'NO', registeredDisabled: 'N', healthCondition: 'NO', heightCm: '175', weightKg: '72', hairColour: 'BLACK', eyeColour: 'BROWN', ethnicOrigin: 'OTHER',
+          ref1Name: 'ALEX BROWN', ref1Address: '10 High Street, London, UK', ref1Occupation: 'SUPERVISOR', ref1Email: 'alex@demo-company.co.uk', ref1Months: '36', ref1Mobile: '07700900333',
+          ref2Name: 'SAM TAYLOR', ref2Address: '22 Park Lane, Slough, UK', ref2Occupation: 'MANAGER', ref2Email: 'sam@demo-company.co.uk', ref2Months: '24', ref2Mobile: '07700900444',
+          coldStorage: 'Y', pork: 'N', alcohol: 'N', beef: 'N', availMon: 'Y', availTue: 'Y', availWed: 'Y', availThu: 'Y', availFri: 'Y', availSat: 'Y', availSun: 'N',
+          bg1_orgName: 'DEMO LOGISTICS LTD', bg1_address: 'Unit 4, Cargo Park, London, UB7 0AA', bg1_email: 'hr@demo-logistics.co.uk', bg1_phone: '02079460111', bg1_role: 'WAREHOUSE OPERATIVE', bg1_authority: 'SITE MANAGER', bg1_reason: 'BETTER OPPORTUNITY', bg1_from: '2023-01-10', bg1_till: '2026-10-15',
+          bg2_orgName: 'DEMO UNIVERSITY LONDON', bg2_address: '1 Campus Way, London, W5 5AA', bg2_email: 'registry@demo-uni.ac.uk', bg2_phone: '02079460222', bg2_role: 'BSC LOGISTICS', bg2_authority: 'HOD', bg2_reason: 'GRADUATED', bg2_from: '2018-09-01', bg2_till: '2022-06-30'
         }
       };
-      db['ASMA1'] = {
-        empId: 127,
-        userName: 'ASMA1',
-        email: 'asmashireen1977@gmail.com',
+      db['CD987654A'] = {
+        empId: 3002,
+        userName: 'CD987654A',
+        email: 'david.smith@demo-staffing.co.uk',
         directory: 'Employee',
-        complianceDt: '2022-08-12', ifsDt: '2024-08-22', rtwDt: '2024-01-01', dbsNo: '001083253341', dbsDt: '2022-08-12', pccNo: 'BRITISH',
-        flags: { DB:'Y', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'Y', IW:'Y', ST:'Y', IF:'Y', GS:'N', VT:'Y' },
+        complianceDt: '2026-08-12', ifsDt: '2026-09-22', rtwDt: '2026-08-01', dbsNo: '001000000001', dbsDt: '2026-08-12', pccNo: 'BRITISH',
+        flags: { DB:'Y', CR:'Y', RT:'Y', BK:'Y', NI:'Y', AD:'Y', BG:'Y', IW:'Y', ST:'Y', IF:'Y', GS:'Y', VT:'Y' },
         data: {
-          fullName: 'ASMA SHIREEN', contactNumber: '7988747758', dob: '1977-07-20', placeOfBirth: 'INDIA',
-          passportNumber: '123406504', passportExpiry: '2031-03-08', visaType: 'BRITISH', niNumber: 'SG735453B',
-          currentAddress: '14 BEECHWOOD AVENUE HAYES MIDDLESEX UB31JN',
-          bankName: 'LLOYDS BANK', bankAccountNumber: '56803068', bankAccountName: 'ASMA SHIREEN', sortCode: '77-91-45'
+          fullName: 'DAVID SMITH', contactNumber: '07700900555', dob: '1990-07-20', placeOfBirth: 'Birmingham, UK',
+          passportNumber: 'P98765432', passportExpiry: '2032-03-08', visaType: 'BRITISH', niNumber: 'CD987654A',
+          currentAddress: '14 Demo Avenue, Hayes, Middlesex, UB3 1AA',
+          bankName: 'DEMO BARCLAYS', bankAccountNumber: '87654321', bankAccountName: 'DAVID SMITH', sortCode: '20-11-22'
         }
       };
       saveDB(db);
@@ -724,7 +722,7 @@
         .join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = 'aero_employee_list.csv';
+      a.download = 'skyline_employee_list.csv';
       a.click();
     }
 
